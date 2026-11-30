@@ -1,0 +1,67 @@
+Name:                        bordes-fallo
+Namespace:                   default
+Selector:                    batch.kubernetes.io/controller-uid=31329972-264c-4aaf-b1af-9738fe18c8e3
+Labels:                      app=bordes
+Annotations:                 <none>
+Parallelism:                 4
+Completions:                 8
+Completion Mode:             Indexed
+Suspend:                     false
+Backoff Limit:               2147483647
+TTL Seconds After Finished:  600
+Start Time:                  Mon, 30 Nov 2026 13:24:40 -0600
+Completed At:                Mon, 30 Nov 2026 13:25:14 -0600
+Duration:                    34s
+Pods Statuses:               0 Active (0 Ready) / 8 Succeeded / 1 Failed
+Completed Indexes:           0-7
+Pod Template:
+  Labels:  app=bordes
+           batch.kubernetes.io/controller-uid=31329972-264c-4aaf-b1af-9738fe18c8e3
+           batch.kubernetes.io/job-name=bordes-fallo
+           controller-uid=31329972-264c-4aaf-b1af-9738fe18c8e3
+           job=bordes-fallo
+           job-name=bordes-fallo
+  Containers:
+   worker:
+    Image:      bordes:1.0
+    Port:       <none>
+    Host Port:  <none>
+    Limits:
+      cpu:     1
+      memory:  1Gi
+    Requests:
+      cpu:     500m
+      memory:  512Mi
+    Environment:
+      TOTAL_TAREAS:    8
+      ESTRATEGIA:      block
+      ENTRADA:         /data/entrada/val2017
+      SALIDA:          /data/salida/fallo
+      LIMITE:          400
+      GUARDAR_BORDES:  0
+      FALLAR_INDICE:   3
+      NODE_NAME:        (v1:spec.nodeName)
+      POD_NAME:         (v1:metadata.name)
+    Mounts:
+      /data from datos (rw)
+  Volumes:
+   datos:
+    Type:                       HostPath (bare host directory volume)
+    Path:                       /data
+    HostPathType:               Directory
+  Topology Spread Constraints:  kubernetes.io/hostname:ScheduleAnyway when max skew 1 is exceeded for selector job=bordes-fallo
+  Node-Selectors:               <none>
+  Tolerations:                  <none>
+Events:
+  Type    Reason            Age   From            Message
+  ----    ------            ----  ----            -------
+  Normal  SuccessfulCreate  35s   job-controller  Created pod: bordes-fallo-0-gkm27
+  Normal  SuccessfulCreate  35s   job-controller  Created pod: bordes-fallo-1-zl8zc
+  Normal  SuccessfulCreate  35s   job-controller  Created pod: bordes-fallo-2-klpp2
+  Normal  SuccessfulCreate  35s   job-controller  Created pod: bordes-fallo-3-b7k4t
+  Normal  SuccessfulCreate  25s   job-controller  Created pod: bordes-fallo-4-gzw6j
+  Normal  SuccessfulCreate  25s   job-controller  Created pod: bordes-fallo-6-lg5g7
+  Normal  SuccessfulCreate  25s   job-controller  Created pod: bordes-fallo-5-7mt2p
+  Normal  SuccessfulCreate  24s   job-controller  Created pod: bordes-fallo-3-nctqn
+  Normal  SuccessfulCreate  15s   job-controller  Created pod: bordes-fallo-7-g5fcz
+  Normal  Completed         1s    job-controller  Job completed

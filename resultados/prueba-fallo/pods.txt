@@ -1,0 +1,10 @@
+NAME                   READY   STATUS      RESTARTS   AGE   IP           NODE             NOMINATED NODE   READINESS GATES
+bordes-fallo-0-gkm27   0/1     Completed   0          36s   10.244.3.4   bordes-worker3   <none>           <none>
+bordes-fallo-1-zl8zc   0/1     Completed   0          36s   10.244.2.5   bordes-worker2   <none>           <none>
+bordes-fallo-2-klpp2   0/1     Completed   0          36s   10.244.1.5   bordes-worker    <none>           <none>
+bordes-fallo-3-b7k4t   0/1     Error       0          36s   10.244.2.6   bordes-worker2   <none>           <none>
+bordes-fallo-3-nctqn   0/1     Completed   0          25s   10.244.3.6   bordes-worker3   <none>           <none>
+bordes-fallo-4-gzw6j   0/1     Completed   0          27s   10.244.3.5   bordes-worker3   <none>           <none>
+bordes-fallo-5-7mt2p   0/1     Completed   0          26s   10.244.2.7   bordes-worker2   <none>           <none>
+bordes-fallo-6-lg5g7   0/1     Completed   0          26s   10.244.1.6   bordes-worker    <none>           <none>
+bordes-fallo-7-g5fcz   0/1     Completed   0          16s   10.244.1.7   bordes-worker    <none>           <none>

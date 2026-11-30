@@ -26,7 +26,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 EXTENSIONES = {".jpg", ".jpeg", ".png"}
-UMBRAL = 60.0            # magnitud del gradiente (0-255) a partir de la cual un píxel es borde
+UMBRAL = 25.0            # magnitud del gradiente (0-255) a partir de la cual un píxel es borde
 RADIO_GAUSS = 1.5        # radio del desenfoque gaussiano, en píxeles
 LADO_MINIATURA = 256     # lado máximo de las imágenes de bordes que se guardan para el mosaico
 
@@ -92,6 +92,8 @@ def detectar_bordes(ruta):
 
 def guardar_miniatura(mascara, destino):
     im = Image.fromarray((mascara * 255).astype(np.uint8))
+    # Engrosa los bordes antes de reducir para que no se pierdan en la miniatura.
+    im = im.filter(ImageFilter.MaxFilter(3))
     im.thumbnail((LADO_MINIATURA, LADO_MINIATURA))
     destino.parent.mkdir(parents=True, exist_ok=True)
     im.save(destino)
