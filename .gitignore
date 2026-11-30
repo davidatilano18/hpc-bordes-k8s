@@ -4,3 +4,5 @@ datos/
 __pycache__/
 *.pyc
 k8s/kind-config.generado.yaml
+examen/kubeconfig
+examen/salidas/
