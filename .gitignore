@@ -1,0 +1,6 @@
+# Fotos y salidas: se descargan / generan con los scripts, no se suben
+datos/
+.venv/
+__pycache__/
+*.pyc
+k8s/kind-config.generado.yaml
