@@ -66,7 +66,7 @@ La aceleración no alcanza el valor ideal de ocho por dos razones (sección 2.1 
 
 Con 2 pods la eficiencia incluso pasa de 1 (1.14–1.18), así que la ley de Amdahl no describe bien este sistema.
 
-## 6. Conclusión (
+## 6. Conclusión
 
 **Responsable: David**
 
