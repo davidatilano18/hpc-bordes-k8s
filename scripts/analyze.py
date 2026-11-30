@@ -70,6 +70,12 @@ def escribir_tabla(filas):
         lineas.append(f"| {r['estrategia']} | {r['p']} | {r['T_s']} ± {r['T_desv_s']} | {r['S']} | {r['E']} | "
                       f"{r['f'] if r['f'] != '' else '—'} | {r['I']} | {r['arranque_s']} |")
     (RES / "tabla_rendimiento.md").write_text("\n".join(lineas) + "\n", encoding="utf-8")
+    # Versión LaTeX (filas de la tabla) para el reporte técnico.
+    tex = []
+    for r in filas:
+        tex.append(f"{r['estrategia']} & {r['p']} & {r['T_s']:.1f} & {r['S']:.2f} & {r['E']:.2f} & "
+                   f"{'--' if r['f'] == '' else format(r['f'], '.3f')} & {r['I']:.3f} \\\\")
+    (RES / "tabla_rendimiento.tex").write_text("\n".join(tex) + "\n", encoding="utf-8")
 
 
 def graficas(filas):
@@ -112,15 +118,20 @@ def costo_por_foto():
     mb, mp, ms = (np.array(c) for c in zip(*datos))
     r_mb = np.corrcoef(mb, ms)[0, 1]
     r_mp = np.corrcoef(mp, ms)[0, 1]
+    # Spearman (correlación de rangos): no la distorsionan los pocos tiempos atípicos.
+    rango = lambda x: np.argsort(np.argsort(x))
+    rs_mb = np.corrcoef(rango(mb), rango(ms))[0, 1]
+    rs_mp = np.corrcoef(rango(mp), rango(ms))[0, 1]
     fig, axs = plt.subplots(1, 2, figsize=(10, 4))
     axs[0].scatter(mb, ms, s=4, alpha=0.4, color="#2a6fdb")
     axs[0].set_xlabel("Tamaño del archivo [MB]")
-    axs[0].set_title(f"Tamaño vs. tiempo (r = {r_mb:.2f})")
+    axs[0].set_title(f"Tamaño vs. tiempo (Pearson {r_mb:.2f}, Spearman {rs_mb:.2f})")
     axs[1].scatter(mp, ms, s=4, alpha=0.4, color="#2f9e44")
     axs[1].set_xlabel("Megapíxeles")
-    axs[1].set_title(f"Megapíxeles vs. tiempo (r = {r_mp:.2f})")
+    axs[1].set_title(f"Megapíxeles vs. tiempo (Pearson {r_mp:.2f}, Spearman {rs_mp:.2f})")
     for ax in axs:
         ax.set_ylabel("Tiempo por foto [ms]")
+        ax.set_ylim(0, 120)          # recorta los pocos atípicos (se reportan en el .md)
         ax.grid(alpha=0.3)
     fig.tight_layout()
     fig.savefig(RES / "costo_por_foto.png", dpi=150)
@@ -128,6 +139,8 @@ def costo_por_foto():
     texto = [f"Fuente: {candidatos[0].relative_to(RAIZ).as_posix()} ({len(ms)} fotos)",
              f"- Correlación tamaño de archivo vs. ms: r = {r_mb:.3f}",
              f"- Correlación megapíxeles vs. ms: r = {r_mp:.3f}",
+             f"- Spearman tamaño vs. ms: {rs_mb:.3f}; megapíxeles vs. ms: {rs_mp:.3f}",
+             f"- Fotos de más de 100 ms: {(ms > 100).sum()} ({(ms > 100).mean() * 100:.1f} %)",
              f"- Tamaño: {mb.min():.3f} a {mb.max():.3f} MB (mediana {np.median(mb):.3f})",
              f"- Megapíxeles: {mp.min():.3f} a {mp.max():.3f} (mediana {np.median(mp):.3f})",
              f"- Tiempo: {ms.min():.1f} a {ms.max():.1f} ms (mediana {np.median(ms):.1f})"]

@@ -1,0 +1,17 @@
+NAME                          READY   STATUS      RESTARTS   AGE     IP             NODE             NOMINATED NODE   READINESS GATES
+bordes-block-p1-r3-0-czh9b    0/1     Completed   0          3m35s   10.244.3.137   bordes-worker3   <none>           <none>
+bordes-block-p1-r3-1-fsk7r    0/1     Completed   0          3m21s   10.244.3.138   bordes-worker3   <none>           <none>
+bordes-block-p1-r3-2-gxlzf    0/1     Completed   0          3m7s    10.244.1.138   bordes-worker    <none>           <none>
+bordes-block-p1-r3-3-vkc29    0/1     Completed   0          2m54s   10.244.3.139   bordes-worker3   <none>           <none>
+bordes-block-p1-r3-4-8pdll    0/1     Completed   0          2m42s   10.244.1.139   bordes-worker    <none>           <none>
+bordes-block-p1-r3-5-gvnzh    0/1     Completed   0          2m29s   10.244.2.132   bordes-worker2   <none>           <none>
+bordes-block-p1-r3-6-vp6lt    0/1     Completed   0          2m16s   10.244.2.133   bordes-worker2   <none>           <none>
+bordes-block-p1-r3-7-72445    0/1     Completed   0          2m3s    10.244.2.134   bordes-worker2   <none>           <none>
+bordes-block-p1-r3-8-ks2gc    0/1     Completed   0          110s    10.244.1.140   bordes-worker    <none>           <none>
+bordes-block-p1-r3-9-88bcg    0/1     Completed   0          97s     10.244.1.141   bordes-worker    <none>           <none>
+bordes-block-p1-r3-10-7p2hl   0/1     Completed   0          83s     10.244.3.140   bordes-worker3   <none>           <none>
+bordes-block-p1-r3-11-9hdc4   0/1     Completed   0          69s     10.244.2.135   bordes-worker2   <none>           <none>
+bordes-block-p1-r3-12-dwd88   0/1     Completed   0          56s     10.244.2.136   bordes-worker2   <none>           <none>
+bordes-block-p1-r3-13-bw2s8   0/1     Completed   0          43s     10.244.2.137   bordes-worker2   <none>           <none>
+bordes-block-p1-r3-14-sxqg7   0/1     Completed   0          30s     10.244.1.142   bordes-worker    <none>           <none>
+bordes-block-p1-r3-15-dc6l6   0/1     Completed   0          16s     10.244.2.138   bordes-worker2   <none>           <none>

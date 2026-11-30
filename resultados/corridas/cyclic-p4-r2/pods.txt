@@ -1,0 +1,17 @@
+NAME                           READY   STATUS      RESTARTS   AGE   IP             NODE             NOMINATED NODE   READINESS GATES
+bordes-cyclic-p4-r2-2-hqzv4    0/1     Completed   0          56s   10.244.2.101   bordes-worker2   <none>           <none>
+bordes-cyclic-p4-r2-1-ntxwr    0/1     Completed   0          56s   10.244.1.107   bordes-worker    <none>           <none>
+bordes-cyclic-p4-r2-0-hslfn    0/1     Completed   0          56s   10.244.3.103   bordes-worker3   <none>           <none>
+bordes-cyclic-p4-r2-3-p9zfm    0/1     Completed   0          56s   10.244.3.104   bordes-worker3   <none>           <none>
+bordes-cyclic-p4-r2-6-fhbj5    0/1     Completed   0          43s   10.244.3.105   bordes-worker3   <none>           <none>
+bordes-cyclic-p4-r2-4-6kgj4    0/1     Completed   0          43s   10.244.2.102   bordes-worker2   <none>           <none>
+bordes-cyclic-p4-r2-5-h2q98    0/1     Completed   0          43s   10.244.1.108   bordes-worker    <none>           <none>
+bordes-cyclic-p4-r2-7-2j6ml    0/1     Completed   0          43s   10.244.2.103   bordes-worker2   <none>           <none>
+bordes-cyclic-p4-r2-10-dz457   0/1     Completed   0          30s   10.244.3.106   bordes-worker3   <none>           <none>
+bordes-cyclic-p4-r2-8-c2kx9    0/1     Completed   0          30s   10.244.1.109   bordes-worker    <none>           <none>
+bordes-cyclic-p4-r2-9-pkzz8    0/1     Completed   0          30s   10.244.2.104   bordes-worker2   <none>           <none>
+bordes-cyclic-p4-r2-11-65pk7   0/1     Completed   0          29s   10.244.3.107   bordes-worker3   <none>           <none>
+bordes-cyclic-p4-r2-13-7z29w   0/1     Completed   0          17s   10.244.1.110   bordes-worker    <none>           <none>
+bordes-cyclic-p4-r2-14-rzv6d   0/1     Completed   0          17s   10.244.1.111   bordes-worker    <none>           <none>
+bordes-cyclic-p4-r2-12-dqqwj   0/1     Completed   0          17s   10.244.2.105   bordes-worker2   <none>           <none>
+bordes-cyclic-p4-r2-15-czrm5   0/1     Completed   0          15s   10.244.3.108   bordes-worker3   <none>           <none>

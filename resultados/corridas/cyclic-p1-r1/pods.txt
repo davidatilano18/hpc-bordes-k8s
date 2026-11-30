@@ -1,0 +1,17 @@
+NAME                           READY   STATUS      RESTARTS   AGE     IP            NODE             NOMINATED NODE   READINESS GATES
+bordes-cyclic-p1-r1-0-7f79m    0/1     Completed   0          3m52s   10.244.2.29   bordes-worker2   <none>           <none>
+bordes-cyclic-p1-r1-1-n2vx2    0/1     Completed   0          3m35s   10.244.2.30   bordes-worker2   <none>           <none>
+bordes-cyclic-p1-r1-2-qqm6n    0/1     Completed   0          3m20s   10.244.1.33   bordes-worker    <none>           <none>
+bordes-cyclic-p1-r1-3-64jff    0/1     Completed   0          3m4s    10.244.1.34   bordes-worker    <none>           <none>
+bordes-cyclic-p1-r1-4-mkjlg    0/1     Completed   0          2m48s   10.244.3.25   bordes-worker3   <none>           <none>
+bordes-cyclic-p1-r1-5-gj9j8    0/1     Completed   0          2m35s   10.244.1.35   bordes-worker    <none>           <none>
+bordes-cyclic-p1-r1-6-tp62t    0/1     Completed   0          2m21s   10.244.2.31   bordes-worker2   <none>           <none>
+bordes-cyclic-p1-r1-7-9mpp9    0/1     Completed   0          2m7s    10.244.2.32   bordes-worker2   <none>           <none>
+bordes-cyclic-p1-r1-8-pjnlf    0/1     Completed   0          112s    10.244.2.33   bordes-worker2   <none>           <none>
+bordes-cyclic-p1-r1-9-pj5gj    0/1     Completed   0          97s     10.244.1.36   bordes-worker    <none>           <none>
+bordes-cyclic-p1-r1-10-k6mwv   0/1     Completed   0          83s     10.244.3.26   bordes-worker3   <none>           <none>
+bordes-cyclic-p1-r1-11-nswzz   0/1     Completed   0          70s     10.244.2.34   bordes-worker2   <none>           <none>
+bordes-cyclic-p1-r1-12-9sdrm   0/1     Completed   0          57s     10.244.1.37   bordes-worker    <none>           <none>
+bordes-cyclic-p1-r1-13-wzlm4   0/1     Completed   0          43s     10.244.1.38   bordes-worker    <none>           <none>
+bordes-cyclic-p1-r1-14-sdtql   0/1     Completed   0          29s     10.244.2.35   bordes-worker2   <none>           <none>
+bordes-cyclic-p1-r1-15-hx7mc   0/1     Completed   0          15s     10.244.2.36   bordes-worker2   <none>           <none>

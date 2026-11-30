@@ -1,0 +1,17 @@
+NAME                          READY   STATUS      RESTARTS   AGE     IP            NODE             NOMINATED NODE   READINESS GATES
+bordes-block-p1-r1-0-456wz    0/1     Completed   0          4m30s   10.244.1.8    bordes-worker    <none>           <none>
+bordes-block-p1-r1-1-k7n8q    0/1     Completed   0          4m7s    10.244.1.9    bordes-worker    <none>           <none>
+bordes-block-p1-r1-2-lg8lj    0/1     Completed   0          3m45s   10.244.2.8    bordes-worker2   <none>           <none>
+bordes-block-p1-r1-3-7sn5q    0/1     Completed   0          3m29s   10.244.2.9    bordes-worker2   <none>           <none>
+bordes-block-p1-r1-4-ncfmr    0/1     Completed   0          3m13s   10.244.1.10   bordes-worker    <none>           <none>
+bordes-block-p1-r1-5-srl24    0/1     Completed   0          2m56s   10.244.2.10   bordes-worker2   <none>           <none>
+bordes-block-p1-r1-6-9t4tj    0/1     Completed   0          2m40s   10.244.3.7    bordes-worker3   <none>           <none>
+bordes-block-p1-r1-7-pwpqc    0/1     Completed   0          2m25s   10.244.3.8    bordes-worker3   <none>           <none>
+bordes-block-p1-r1-8-kcx5z    0/1     Completed   0          2m10s   10.244.2.11   bordes-worker2   <none>           <none>
+bordes-block-p1-r1-9-w796c    0/1     Completed   0          114s    10.244.1.11   bordes-worker    <none>           <none>
+bordes-block-p1-r1-10-vgg9t   0/1     Completed   0          98s     10.244.3.9    bordes-worker3   <none>           <none>
+bordes-block-p1-r1-11-sxxvn   0/1     Completed   0          81s     10.244.1.12   bordes-worker    <none>           <none>
+bordes-block-p1-r1-12-rz6s9   0/1     Completed   0          65s     10.244.3.10   bordes-worker3   <none>           <none>
+bordes-block-p1-r1-13-ljqvm   0/1     Completed   0          50s     10.244.3.11   bordes-worker3   <none>           <none>
+bordes-block-p1-r1-14-rwqxc   0/1     Completed   0          34s     10.244.1.13   bordes-worker    <none>           <none>
+bordes-block-p1-r1-15-9pbjw   0/1     Completed   0          18s     10.244.3.12   bordes-worker3   <none>           <none>

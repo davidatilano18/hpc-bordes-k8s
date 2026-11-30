@@ -1,0 +1,145 @@
+{
+  "estrategia": "block",
+  "tareas": 16,
+  "fotos": 5000,
+  "errores": 0,
+  "desbalance_I": 1.043,
+  "computo_max_s": 8.6634,
+  "computo_medio_s": 8.3064,
+  "computo_total_s": 132.9019,
+  "list_seconds_medio": 6.0474,
+  "primer_inicio": 1796068427.450519,
+  "primer_inicio_computo": 1796068432.551504,
+  "ultimo_fin": 1796068460.6210513,
+  "por_indice": [
+    {
+      "indice": 0,
+      "nodo": "bordes-worker3",
+      "fotos": 313,
+      "bytes": 51206124,
+      "list_seconds": 5.1247,
+      "compute_seconds": 8.5582
+    },
+    {
+      "indice": 1,
+      "nodo": "bordes-worker",
+      "fotos": 313,
+      "bytes": 49698409,
+      "list_seconds": 5.1394,
+      "compute_seconds": 8.4416
+    },
+    {
+      "indice": 2,
+      "nodo": "bordes-worker2",
+      "fotos": 313,
+      "bytes": 51577477,
+      "list_seconds": 5.1234,
+      "compute_seconds": 8.6634
+    },
+    {
+      "indice": 3,
+      "nodo": "bordes-worker",
+      "fotos": 313,
+      "bytes": 51724359,
+      "list_seconds": 5.4487,
+      "compute_seconds": 8.527
+    },
+    {
+      "indice": 4,
+      "nodo": "bordes-worker2",
+      "fotos": 313,
+      "bytes": 52067488,
+      "list_seconds": 5.101,
+      "compute_seconds": 8.652
+    },
+    {
+      "indice": 5,
+      "nodo": "bordes-worker",
+      "fotos": 313,
+      "bytes": 49391370,
+      "list_seconds": 5.4485,
+      "compute_seconds": 8.5077
+    },
+    {
+      "indice": 6,
+      "nodo": "bordes-worker3",
+      "fotos": 313,
+      "bytes": 50689552,
+      "list_seconds": 5.1008,
+      "compute_seconds": 8.5006
+    },
+    {
+      "indice": 7,
+      "nodo": "bordes-worker3",
+      "fotos": 313,
+      "bytes": 51926497,
+      "list_seconds": 6.66,
+      "compute_seconds": 8.0967
+    },
+    {
+      "indice": 8,
+      "nodo": "bordes-worker2",
+      "fotos": 312,
+      "bytes": 51222598,
+      "list_seconds": 5.9506,
+      "compute_seconds": 7.9068
+    },
+    {
+      "indice": 9,
+      "nodo": "bordes-worker",
+      "fotos": 312,
+      "bytes": 49968091,
+      "list_seconds": 6.904,
+      "compute_seconds": 8.2647
+    },
+    {
+      "indice": 10,
+      "nodo": "bordes-worker",
+      "fotos": 312,
+      "bytes": 52450993,
+      "list_seconds": 6.8016,
+      "compute_seconds": 8.3093
+    },
+    {
+      "indice": 11,
+      "nodo": "bordes-worker2",
+      "fotos": 312,
+      "bytes": 50759755,
+      "list_seconds": 6.8833,
+      "compute_seconds": 8.163
+    },
+    {
+      "indice": 12,
+      "nodo": "bordes-worker2",
+      "fotos": 312,
+      "bytes": 51280801,
+      "list_seconds": 5.8489,
+      "compute_seconds": 8.0398
+    },
+    {
+      "indice": 13,
+      "nodo": "bordes-worker3",
+      "fotos": 312,
+      "bytes": 50112730,
+      "list_seconds": 6.9696,
+      "compute_seconds": 8.259
+    },
+    {
+      "indice": 14,
+      "nodo": "bordes-worker3",
+      "fotos": 312,
+      "bytes": 50504352,
+      "list_seconds": 6.9233,
+      "compute_seconds": 8.3003
+    },
+    {
+      "indice": 15,
+      "nodo": "bordes-worker",
+      "fotos": 312,
+      "bytes": 50124568,
+      "list_seconds": 7.3311,
+      "compute_seconds": 7.7118
+    }
+  ],
+  "imagenes_en_mosaico": 0
+}

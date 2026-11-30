@@ -63,6 +63,7 @@ nodos = len({p["nodo"] for p in s["por_indice"]})
 print(s["desbalance_I"], s["list_seconds_medio"], round(s["primer_inicio_computo"] - inicio_job, 2), nodos)
 PY
 )
+NODOS=$(printf '%s' "$NODOS" | tr -d '\r')   # en Windows, Python termina la linea con CR
 echo "  T = $T s, I = $I, listado medio = $LISTADO s, arranque hasta el primer cómputo = $ARRANQUE s, nodos = $NODOS"
 echo "RESULTADO;$CORRIDA;$ESTRATEGIA;$PARALELO;$TAREAS;$T;$I;$LISTADO;$ARRANQUE;$NODOS;$inicio;$fin"
 [[ $CONSERVAR == 1 ]] || kubectl delete job "$JOB_NAME" --wait=false >/dev/null

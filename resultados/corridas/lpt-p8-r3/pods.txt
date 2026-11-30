@@ -1,0 +1,17 @@
+NAME                        READY   STATUS      RESTARTS   AGE   IP             NODE             NOMINATED NODE   READINESS GATES
+bordes-lpt-p8-r3-6-xchs8    0/1     Completed   0          34s   10.244.3.198   bordes-worker3   <none>           <none>
+bordes-lpt-p8-r3-4-gr5fv    0/1     Completed   0          34s   10.244.3.199   bordes-worker3   <none>           <none>
+bordes-lpt-p8-r3-7-7kr78    0/1     Completed   0          34s   10.244.2.192   bordes-worker2   <none>           <none>
+bordes-lpt-p8-r3-0-2phtm    0/1     Completed   0          34s   10.244.1.196   bordes-worker    <none>           <none>
+bordes-lpt-p8-r3-5-drtpz    0/1     Completed   0          34s   10.244.1.197   bordes-worker    <none>           <none>
+bordes-lpt-p8-r3-2-z2dwd    0/1     Completed   0          34s   10.244.3.197   bordes-worker3   <none>           <none>
+bordes-lpt-p8-r3-1-ldpf2    0/1     Completed   0          34s   10.244.2.190   bordes-worker2   <none>           <none>
+bordes-lpt-p8-r3-3-cq48n    0/1     Completed   0          34s   10.244.2.191   bordes-worker2   <none>           <none>
+bordes-lpt-p8-r3-11-tj2m4   0/1     Completed   0          18s   10.244.1.200   bordes-worker    <none>           <none>
+bordes-lpt-p8-r3-10-76vw4   0/1     Completed   0          18s   10.244.1.199   bordes-worker    <none>           <none>
+bordes-lpt-p8-r3-8-4kx8p    0/1     Completed   0          18s   10.244.1.198   bordes-worker    <none>           <none>
+bordes-lpt-p8-r3-9-584r2    0/1     Completed   0          18s   10.244.2.193   bordes-worker2   <none>           <none>
+bordes-lpt-p8-r3-13-22xbn   0/1     Completed   0          17s   10.244.2.194   bordes-worker2   <none>           <none>
+bordes-lpt-p8-r3-15-hq8zl   0/1     Completed   0          17s   10.244.2.195   bordes-worker2   <none>           <none>
+bordes-lpt-p8-r3-14-v9pqs   0/1     Completed   0          17s   10.244.3.201   bordes-worker3   <none>           <none>
+bordes-lpt-p8-r3-12-7tbxb   0/1     Completed   0          17s   10.244.3.200   bordes-worker3   <none>           <none>

@@ -1,0 +1,17 @@
+NAME                        READY   STATUS      RESTARTS   AGE   IP            NODE             NOMINATED NODE   READINESS GATES
+bordes-lpt-p4-r1-2-42x5x    0/1     Completed   0          56s   10.244.2.64   bordes-worker2   <none>           <none>
+bordes-lpt-p4-r1-1-pt4pr    0/1     Completed   0          56s   10.244.1.61   bordes-worker    <none>           <none>
+bordes-lpt-p4-r1-0-fx5kg    0/1     Completed   0          56s   10.244.3.58   bordes-worker3   <none>           <none>
+bordes-lpt-p4-r1-3-5tfk9    0/1     Completed   0          56s   10.244.2.65   bordes-worker2   <none>           <none>
+bordes-lpt-p4-r1-5-fxcp4    0/1     Completed   0          44s   10.244.3.59   bordes-worker3   <none>           <none>
+bordes-lpt-p4-r1-4-ccxkw    0/1     Completed   0          44s   10.244.3.60   bordes-worker3   <none>           <none>
+bordes-lpt-p4-r1-6-lrphb    0/1     Completed   0          43s   10.244.2.66   bordes-worker2   <none>           <none>
+bordes-lpt-p4-r1-7-5thxj    0/1     Completed   0          43s   10.244.1.62   bordes-worker    <none>           <none>
+bordes-lpt-p4-r1-10-rkcrw   0/1     Completed   0          32s   10.244.1.63   bordes-worker    <none>           <none>
+bordes-lpt-p4-r1-8-kc2bf    0/1     Completed   0          32s   10.244.2.67   bordes-worker2   <none>           <none>
+bordes-lpt-p4-r1-9-rc2kg    0/1     Completed   0          32s   10.244.3.61   bordes-worker3   <none>           <none>
+bordes-lpt-p4-r1-11-58xsd   0/1     Completed   0          31s   10.244.1.64   bordes-worker    <none>           <none>
+bordes-lpt-p4-r1-15-gnt88   0/1     Completed   0          18s   10.244.3.63   bordes-worker3   <none>           <none>
+bordes-lpt-p4-r1-14-4jf5v   0/1     Completed   0          18s   10.244.1.65   bordes-worker    <none>           <none>
+bordes-lpt-p4-r1-13-jlgnv   0/1     Completed   0          18s   10.244.2.68   bordes-worker2   <none>           <none>
+bordes-lpt-p4-r1-12-2cg66   0/1     Completed   0          18s   10.244.3.62   bordes-worker3   <none>           <none>

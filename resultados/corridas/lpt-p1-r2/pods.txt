@@ -1,0 +1,17 @@
+NAME                        READY   STATUS      RESTARTS   AGE     IP             NODE             NOMINATED NODE   READINESS GATES
+bordes-lpt-p1-r2-0-s85lr    0/1     Completed   0          3m27s   10.244.2.111   bordes-worker2   <none>           <none>
+bordes-lpt-p1-r2-1-s8dw2    0/1     Completed   0          3m13s   10.244.3.115   bordes-worker3   <none>           <none>
+bordes-lpt-p1-r2-2-j7sf4    0/1     Completed   0          3m1s    10.244.3.116   bordes-worker3   <none>           <none>
+bordes-lpt-p1-r2-3-f9n9m    0/1     Completed   0          2m49s   10.244.1.117   bordes-worker    <none>           <none>
+bordes-lpt-p1-r2-4-2vkvd    0/1     Completed   0          2m36s   10.244.2.112   bordes-worker2   <none>           <none>
+bordes-lpt-p1-r2-5-xxq7g    0/1     Completed   0          2m23s   10.244.1.118   bordes-worker    <none>           <none>
+bordes-lpt-p1-r2-6-c2tdn    0/1     Completed   0          2m10s   10.244.1.119   bordes-worker    <none>           <none>
+bordes-lpt-p1-r2-7-cqxrz    0/1     Completed   0          117s    10.244.1.120   bordes-worker    <none>           <none>
+bordes-lpt-p1-r2-8-pdh7p    0/1     Completed   0          105s    10.244.3.117   bordes-worker3   <none>           <none>
+bordes-lpt-p1-r2-9-w6lbf    0/1     Completed   0          92s     10.244.2.113   bordes-worker2   <none>           <none>
+bordes-lpt-p1-r2-10-snxlf   0/1     Completed   0          79s     10.244.3.118   bordes-worker3   <none>           <none>
+bordes-lpt-p1-r2-11-v4t46   0/1     Completed   0          67s     10.244.2.114   bordes-worker2   <none>           <none>
+bordes-lpt-p1-r2-12-r6xkh   0/1     Completed   0          54s     10.244.3.119   bordes-worker3   <none>           <none>
+bordes-lpt-p1-r2-13-vtj4m   0/1     Completed   0          40s     10.244.3.120   bordes-worker3   <none>           <none>
+bordes-lpt-p1-r2-14-gjvkp   0/1     Completed   0          27s     10.244.3.121   bordes-worker3   <none>           <none>
+bordes-lpt-p1-r2-15-mrmbc   0/1     Completed   0          15s     10.244.2.115   bordes-worker2   <none>           <none>
