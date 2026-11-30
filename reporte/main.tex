@@ -49,7 +49,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{\small Jobs indexados en Kubernetes}
-\rhead{\small Equipo 7 · COCO 2017}
+\rhead{\small Equipo 7 \textperiodcentered{} COCO 2017}
 \cfoot{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \setlength{\headheight}{14pt}
@@ -71,13 +71,13 @@
 \vspace{0.6cm}
 {\color{upqred}\rule{0.82\textwidth}{1.1pt}\par}
 \vspace{0.35cm}
-{\Large\bfseries CÓMPUTO DE ALTO RENDIMIENTO — PROYECTO HPC\par}
+{\Large\bfseries CÓMPUTO DE ALTO RENDIMIENTO --- PROYECTO HPC\par}
 \vspace{0.25cm}
 {\LARGE\bfseries\color{upqblue} DETECCIÓN DE BORDES POR LOTES CON JOBS INDEXADOS EN KUBERNETES\par}
 \vspace{0.3cm}
 {\large Reporte técnico: speedup, eficiencia y balanceo de carga en un clúster kind\par}
 \vspace{0.2cm}
-{\itshape Equipo 7 · Dataset COCO 2017 (validación, 5,000 fotos)\par}
+{\itshape Equipo 7 \textperiodcentered{} Dataset COCO 2017 (validación, 5,000 fotos)\par}
 \vspace{0.4cm}
 {\color{upqred}\rule{0.82\textwidth}{1.1pt}\par}
 \vspace{0.7cm}
@@ -172,7 +172,7 @@ lpt & 8 & 36.7 & 5.72 & 0.71 & 0.057 & 1.025 \\
 \label{fig:speedup}
 \end{figure}
 
-Con 8 pods el tiempo baja de unos 210--229 s a 36--41 s: un speedup de 5.5 a 5.9 y una eficiencia de 0.69 a 0.74. Con 2 pods el speedup supera a $p$ (de 2.29 a 2.36) y la $f$ estimada sale negativa; con 4 pods queda cerca de $p$ (de 3.74 a 4.04). Eso no es un error de cálculo: indica que el modelo de Amdahl, que supone una parte serial fija, no describe bien este sistema. La causa está en los costos que no son cómputo (sección~\ref{sec:costos}): con $p = 1$ los 16 pods arrancan y listan la carpeta uno tras otro, y además el listado resultó más lento con un solo pod (5.7 s en promedio) que con dos (3.7 s), probablemente porque dos pods leyendo la carpeta al mismo tiempo aprovechan la caché de metadatos del sistema de archivos compartido. Para $p = 8$ la fracción serial estimada es de 5 a 6\,\%.
+Con 8 pods el tiempo baja de unos 210--229 s a 36--41 s: un speedup de 5.5 a 5.9 y una eficiencia de 0.69 a 0.74. Con 2 pods el speedup supera a $p$ (de 2.29 a 2.36) y la $f$ estimada sale negativa; con 4 pods queda cerca de $p$ (de 3.74 a 4.04). Eso no es un error de cálculo: indica que el modelo de Amdahl, que supone una parte serial fija, no describe bien este sistema. La causa está en los costos que no son cómputo (pregunta 4 de la sección~\ref{sec:preguntas}): con $p = 1$ los 16 pods arrancan y listan la carpeta uno tras otro, y además el listado resultó más lento con un solo pod (5.7 s en promedio) que con dos (3.7 s), probablemente porque dos pods leyendo la carpeta al mismo tiempo aprovechan la caché de metadatos del sistema de archivos compartido. Para $p = 8$ la fracción serial estimada es de 5 a 6\,\%.
 
 % =====================================================================
 \section{Balanceo de carga}
