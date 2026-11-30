@@ -76,3 +76,17 @@ Para borrar el clúster: `kind delete cluster --name bordes`.
 - **block**: bloques contiguos de la lista ordenada de fotos.
 - **cyclic**: la foto *i* va a la tarea *i* mod 16.
 - **lpt**: fotos de mayor a menor tamaño de archivo; cada una a la tarea con menos carga acumulada.
+
+## Resultados (COCO 2017, 5,000 fotos, 16 tareas, promedio de 3 repeticiones)
+
+Laptop con Windows 11, 12 núcleos lógicos y Docker Desktop (8 GB); kind 0.29 con Kubernetes 1.33.1.
+
+| Estrategia | T(1) [s] | T(8) [s] | S(8) | E(8) | f (p = 8) | I (p = 8) |
+|---|---|---|---|---|---|---|
+| block | 229.0 | 41.3 | 5.54 | 0.69 | 0.063 | 1.172 |
+| cyclic | 212.0 | 36.0 | 5.89 | 0.74 | 0.051 | 1.042 |
+| lpt | 209.7 | 36.7 | 5.72 | 0.71 | 0.057 | 1.025 |
+
+Tabla completa en `resultados/tabla_rendimiento.md`; gráficas en `resultados/speedup.png`, `eficiencia.png`,
+`desbalance.png` y `costo_por_foto.png`; mosaico de la demostración en `resultados/mosaico.png`; evidencia del
+reintento por índice en `resultados/prueba-fallo/`. El reporte técnico (LaTeX) está en `reporte/`.

@@ -1,0 +1,199 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-tabla,es-nopercent]{babel}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{ragged2e}
+\usepackage{float}
+\usepackage[most]{tcolorbox}
+
+\geometry{left=2.2cm, right=2.2cm, top=2.2cm, bottom=2.2cm}
+\graphicspath{{figuras/}}
+
+\definecolor{upqred}{HTML}{A31F34}
+\definecolor{upqblue}{HTML}{18162E}
+\definecolor{boxgray}{HTML}{F3F3F5}
+
+\hypersetup{colorlinks=true, linkcolor=upqblue, urlcolor=upqred, citecolor=upqblue,
+  pdftitle={Detección de bordes por lotes con Jobs indexados en Kubernetes},
+  pdfauthor={Equipo 7: Atilano Quiroz, Ordaz Aguilar, Narváez Olguín, Sánchez García}}
+
+\setstretch{1.08}
+\setlength{\parindent}{0.6cm}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\captionsetup{font=small,labelfont=bf,skip=3pt}
+
+\titleformat{\section}{\large\bfseries\color{upqblue}}{\thesection.}{0.6em}{}[\vspace{0pt}\color{upqred}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{upqblue}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Jobs indexados en Kubernetes}
+\rhead{\small Equipo 7 · COCO 2017}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newtcolorbox{nota}[1][]{enhanced, breakable, colback=boxgray, frame hidden,
+  borderline west={3pt}{0pt}{upqred}, sharp corners, left=6pt, right=6pt, top=3pt, bottom=3pt, #1}
+
+\begin{document}
+\pagenumbering{gobble}
+\begin{titlepage}
+\begin{center}
+\vspace*{0.2cm}
+\includegraphics[width=0.25\textwidth]{logo_upq.png}\par
+\vspace{0.4cm}
+{\Large\bfseries UNIVERSIDAD POLITÉCNICA DE QUERÉTARO\par}
+\vspace{0.2cm}
+{\large Ingeniería en Datos e Inteligencia Artificial\par}
+\vspace{0.6cm}
+{\color{upqred}\rule{0.82\textwidth}{1.1pt}\par}
+\vspace{0.35cm}
+{\Large\bfseries CÓMPUTO DE ALTO RENDIMIENTO — PROYECTO HPC\par}
+\vspace{0.25cm}
+{\LARGE\bfseries\color{upqblue} DETECCIÓN DE BORDES POR LOTES CON JOBS INDEXADOS EN KUBERNETES\par}
+\vspace{0.3cm}
+{\large Reporte técnico: speedup, eficiencia y balanceo de carga en un clúster kind\par}
+\vspace{0.2cm}
+{\itshape Equipo 7 · Dataset COCO 2017 (validación, 5,000 fotos)\par}
+\vspace{0.4cm}
+{\color{upqred}\rule{0.82\textwidth}{1.1pt}\par}
+\vspace{0.7cm}
+{\bfseries Integrantes\par}
+\vspace{0.2cm}
+\begin{tabular}{@{}l@{\hspace{1cm}}l@{}}
+Atilano Quiroz David Israel & 124050317\\
+Ordaz Aguilar Ricardo Leonel & 124048825\\
+Narváez Olguín Javier Yael & 124050497\\
+Sánchez García Daniela & 124051696
+\end{tabular}
+\par\vspace{0.6cm}
+\begin{tabular}{@{}r@{\hspace{0.3cm}}l@{}}
+\textbf{Grupo:} & IDIA211\\[0.12cm]
+\textbf{Asignatura:} & Cómputo de Alto Rendimiento\\[0.12cm]
+\textbf{Docente:} & José Javier Moya Moya\\[0.12cm]
+\textbf{Repositorio:} & \url{https://github.com/davidatilano18/hpc-bordes-k8s}\\[0.12cm]
+\textbf{Fecha:} & 1 de diciembre de 2026
+\end{tabular}
+\end{center}
+\end{titlepage}
+\pagenumbering{arabic}
+
+% =====================================================================
+\section{Introducción y arquitectura}
+El proyecto procesa las 5,000 fotos de validación de COCO 2017 con un Job indexado de Kubernetes. Cada pod toma una parte del lote y le aplica \textbf{escala de grises $\rightarrow$ desenfoque gaussiano $\rightarrow$ filtro Sobel $\rightarrow$ umbral}. Después se mide cómo cambia el tiempo con 1, 2, 4 y 8 pods en paralelo y con tres estrategias de reparto. Todo corre en una laptop con Windows 11 (12 núcleos lógicos, 15.7 GB de RAM) usando Docker Desktop (8 GB asignados) y \textbf{kind 0.29} con \textbf{Kubernetes 1.33.1}: un \textit{control-plane} y tres \textit{workers}.
+
+\begin{table}[H]\centering\small
+\caption{Componentes de la solución.}
+\label{tab:arq}
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+\textbf{Componente} & \textbf{Función}\\
+\midrule
+Datos compartidos & La carpeta \texttt{datos/} del repositorio se monta en \texttt{/data} de los tres workers (\texttt{extraMounts} de kind). Las fotos están en \texttt{/data/entrada/val2017} y cada corrida escribe en \texttt{/data/salida/<corrida>}.\\
+Job indexado & \texttt{completionMode: Indexed}, \texttt{completions: 16}, \texttt{parallelism: p}, \texttt{backoffLimitPerIndex: 1}, \texttt{restartPolicy: Never}, \textit{requests} de 0.5 CPU y 512 MiB y \textit{limits} de 1 CPU y 1 GiB por pod, volumen \texttt{hostPath} y \texttt{topologySpreadConstraints} para repartir los pods entre los workers.\\
+\texttt{worker.py} & Lee \texttt{JOB\_COMPLETION\_INDEX}, lista las fotos en orden, elige las suyas según la estrategia, aplica el pipeline (Pillow y NumPy) y escribe \texttt{part-XXXX.csv} (una fila por foto) y \texttt{part-XXXX.json} (tiempos de listado y cómputo, y nodo). Una foto dañada se registra como error y no detiene al pod.\\
+\texttt{merge.py} & Une las partes en \texttt{resultados.csv} y \texttt{summary.json}, calcula el desbalance $I$ y arma el mosaico.\\
+Scripts & \texttt{descargar-datos.sh}, \texttt{crear-cluster.sh}, \texttt{correr-job.sh}, \texttt{demo.sh}, \texttt{prueba-fallo.sh}, \texttt{barrido.sh} y \texttt{analyze.py}. Las plantillas YAML se llenan con \texttt{envsubst}.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Las tres estrategias de reparto son: \textbf{block}, bloques contiguos de la lista ordenada; \textbf{cyclic}, la foto $i$ va a la tarea $i \bmod 16$, y \textbf{lpt}, las fotos se ordenan de mayor a menor tamaño de archivo y cada una va a la tarea con menos carga acumulada. Todos los pods calculan el mismo reparto porque listan las fotos en el mismo orden.
+
+\subsection{Corrida de demostración y prueba de fallos}
+La corrida de demostración (8 tareas, 4 en paralelo, 400 fotos) terminó en 24 s sin errores, con los pods repartidos en los tres workers (Figura~\ref{fig:mosaico}). Para la prueba de fallos, el índice 3 sale con código 1 en su primer intento. El pod \texttt{bordes-fallo-3} terminó en \texttt{Error} en \texttt{bordes-worker2}; Kubernetes reintentó \emph{solo ese índice} en \texttt{bordes-worker3} y el Job terminó con \texttt{8 Succeeded / 1 Failed} y \texttt{Completed Indexes: 0-7}, según \texttt{kubectl describe job} (evidencia en \texttt{resultados/prueba-fallo/}). A diferencia del \texttt{backoffLimit} global, \texttt{backoffLimitPerIndex} cuenta los reintentos por índice, así que un índice problemático no agota los reintentos de los demás.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.42\textwidth]{mosaico.png}
+\caption{Mosaico de bordes de la corrida de demostración (16 fotos de COCO).}
+\label{fig:mosaico}
+\end{figure}
+
+% =====================================================================
+\section{Resultados del barrido}
+Se ejecutaron las 36 corridas (3 estrategias $\times$ 4 niveles de paralelismo $\times$ 3 repeticiones), siempre con 16 tareas sobre las 5,000 fotos. $T(p)$ es la diferencia entre \texttt{completionTime} y \texttt{startTime} del Job, promediada en las tres repeticiones. Con ella se calculan $S(p) = T(1)/T(p)$, $E(p) = S(p)/p$, la fracción serial de Amdahl $f = \frac{1/S(p) - 1/p}{1 - 1/p}$ y el desbalance $I = \max_i t_i \,/\, \tfrac{1}{n}\sum_i t_i$ con los tiempos de cómputo de las 16 tareas (Tabla~\ref{tab:rend}).
+
+\begin{table}[H]\centering\small
+\caption{Rendimiento promedio de 3 repeticiones por estrategia y paralelismo.}
+\label{tab:rend}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Estrategia} & \textbf{$p$} & \textbf{$T(p)$ [s]} & \textbf{$S(p)$} & \textbf{$E(p)$} & \textbf{$f$} & \textbf{$I$}\\
+\midrule
+\input{tabla_rendimiento.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\begin{subfigure}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{speedup.png}
+\caption{Speedup.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{eficiencia.png}
+\caption{Eficiencia.}
+\end{subfigure}
+\caption{Speedup y eficiencia contra el número de pods en paralelo.}
+\label{fig:speedup}
+\end{figure}
+
+Con 8 pods el tiempo baja de unos 210--229 s a 36--41 s: un speedup de 5.5 a 5.9 y una eficiencia de 0.69 a 0.74. Con 2 pods el speedup supera a $p$ (de 2.29 a 2.36) y la $f$ estimada sale negativa; con 4 pods queda cerca de $p$ (de 3.74 a 4.04). Eso no es un error de cálculo: indica que el modelo de Amdahl, que supone una parte serial fija, no describe bien este sistema. La causa está en los costos que no son cómputo (sección~\ref{sec:costos}): con $p = 1$ los 16 pods arrancan y listan la carpeta uno tras otro, y además el listado resultó más lento con un solo pod (5.7 s en promedio) que con dos (3.7 s), probablemente porque dos pods leyendo la carpeta al mismo tiempo aprovechan la caché de metadatos del sistema de archivos compartido. Para $p = 8$ la fracción serial estimada es de 5 a 6\,\%.
+
+% =====================================================================
+\section{Balanceo de carga}
+\begin{figure}[H]\centering
+\includegraphics[width=0.55\textwidth]{desbalance.png}
+\caption{Desbalance $I$ promedio por estrategia.}
+\label{fig:desb}
+\end{figure}
+
+\textbf{lpt} es la estrategia que reparte mejor: su $I$ va de 1.03 a 1.13 y con 8 pods llega a 1.025, contra 1.042 de cyclic y 1.172 de block (Figura~\ref{fig:desb}). lpt equilibra los bytes que recibe cada tarea y, como el tamaño se relaciona con el costo (sección~\ref{sec:preguntas}), también equilibra el cómputo. Aun así, en COCO las tres estrategias quedan dentro de la variación entre repeticiones en $T(p)$: las fotos son muy homogéneas (mediana de 0.155 MB y 0.27 megapíxeles), y al ordenarlas por nombre los bloques ya quedan con tamaños parecidos (de 49 a 53 MB por tarea con block). En un dataset con fotos muy dispares, como DIV2K, la diferencia sería mucho mayor. El $I$ alto de block con $p = 1$ (1.336) no viene del contenido: en la primera repetición los dos primeros índices tardaron 10.2 y 8.2 s contra unos 5 s de los demás, porque leyeron las fotos con la caché del disco todavía fría.
+
+% =====================================================================
+\section{Respuestas a las preguntas de análisis}
+\label{sec:preguntas}
+\textbf{1. ¿Por qué el mismo número de fotos no garantiza que todos terminen al mismo tiempo?} Porque el costo depende de cada foto y del momento en que corre el pod. En block con $p = 8$ (repetición 1), todas las tareas recibieron 312 o 313 fotos y de 49 a 53 MB, pero los índices 0 a 7 tardaron de 12.1 a 12.6 s de cómputo y los índices 8 a 15, de 9.0 a 10.2 s. Los ocho primeros arrancaron juntos y compitieron por el disco; ahí cayeron las fotos más lentas de la corrida, como \texttt{000000228436.jpg} (índice 6, 163 ms) o \texttt{000000010764.jpg} (índice 0, 157 ms), que son fotos de tamaño normal (0.2--0.3 MB) y en otras corridas tardan unos 16 ms. La segunda tanda de pods arrancó escalonada y encontró menos competencia.
+
+\textbf{2. ¿El tamaño del archivo es un buen estimador del costo?} Solo en parte. Con las 5,000 fotos, la correlación de Pearson entre tamaño y milisegundos es de apenas 0.14, y la de megapíxeles, 0.15, porque 15 fotos (0.3\,\%) tardaron más de 100 ms por picos de lectura, no por su contenido. La correlación de rangos de Spearman, que no se deja arrastrar por esos atípicos, sube a 0.59 para el tamaño y 0.54 para los megapíxeles (Figura~\ref{fig:costo}). Es decir, el tamaño ordena bien las fotos de más a menos costosas, lo que basta para que lpt funcione, pero no predice el tiempo exacto. En COCO casi todas las fotos miden alrededor de 640 píxeles de ancho, así que los megapíxeles varían poco; el tamaño del archivo refleja además la textura de la imagen.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\textwidth]{costo_por_foto.png}
+\caption{Tiempo por foto contra tamaño del archivo y contra megapíxeles (corrida block, $p = 1$, 5,000 fotos; el eje se recorta en 120 ms).}
+\label{fig:costo}
+\end{figure}
+
+\textbf{3. ¿Qué pasa con $E(p)$ con $p = 8$? ¿Y sin \textit{limits} de CPU?} La laptop tiene 12 núcleos lógicos, así que con 8 pods no hay más pods que núcleos y la caída de eficiencia (0.69--0.74) no se explica por falta de CPU. Se explica por la contención en el almacenamiento compartido: con $p = 8$ el cómputo medio por tarea subió de unos 4.2 s a entre 6.1 y 11.1 s y el listado medio, de 5.7 a 6.6 s, porque los ocho pods leen al mismo tiempo la carpeta de Windows a través de la capa de archivos de Docker Desktop, y la RAM libre llegó a quedar en 1 GB. Al quitar en la práctica el límite (\texttt{limits.cpu = 12}) en una corrida cyclic con $p = 8$, el tiempo fue de 30 s y el cómputo medio por tarea de 6.1 s, igual que con el límite de 1 CPU (30 s en la tercera repetición). El worker usa un solo hilo, así que el límite no lo frenaba. En una laptop con menos de 8 núcleos sí habría sobresuscripción de CPU, y quitar los límites empeoraría la competencia entre pods.
+
+\textbf{4. ¿Cuánto tiempo se va en arrancar pods y en listar la carpeta?} Mucho. Desde el \texttt{startTime} del Job hasta que el primer pod empieza a calcular pasan de 5 a 8 s, y cada pod tarda de 3.7 a 6.6 s en listar las 5,000 fotos (\texttt{list\_seconds}). Con $p = 1$, cada una de las 16 tareas paga unos 3.4 s de creación y arranque del pod, unos 5.5 s de listado y solo unos 4.2 s de cómputo: dos tercios de $T(1)$ son costo fijo y no procesamiento. Por eso el speedup se ve tan bien al pasar a 2 pods (ese costo también se reparte) y por eso no llega a 8 con 8 pods. Una mejora obvia sería que cada pod leyera una lista de archivos precalculada en lugar de recorrer la carpeta.
+
+\textbf{5. ¿En qué se parece un Job indexado a un arreglo de Slurm (\texttt{--array})?} Los dos lanzan muchas copias del mismo programa y le dan a cada una un índice (\texttt{JOB\_COMPLETION\_INDEX} en Kubernetes y \texttt{SLURM\_ARRAY\_TASK\_ID} en Slurm) para que elija su parte de los datos, y los dos limitan cuántas corren a la vez (\texttt{parallelism} y el sufijo \texttt{\%N} de \texttt{--array}). Se diferencian en que Slurm reserva recursos en un clúster HPC compartido, con colas, prioridades y contabilidad por usuario, y suele trabajar sobre un sistema de archivos paralelo. Kubernetes ejecuta contenedores, reintenta cada índice de forma declarativa con \texttt{backoffLimitPerIndex}, reparte los pods con reglas de afinidad y está pensado para servicios y lotes en el mismo clúster.
+
+% =====================================================================
+\section{Conclusiones}
+El Job indexado de Kubernetes resultó una forma sencilla de paralelizar un lote de archivos independientes: con 8 pods, las 5,000 fotos de COCO se procesan unas 5.5 a 5.9 veces más rápido que con uno, y el reintento por índice recupera un pod fallido sin repetir el resto. En este dataset la estrategia de reparto importa menos que los costos fijos: arrancar cada pod y listar la carpeta compartida pesan más que el propio cómputo con un solo pod, y la lectura concurrente del almacenamiento es la que limita la eficiencia con 8 pods. lpt da el reparto más parejo ($I = 1.025$ con 8 pods); su ventaja sería mayor con fotos de tamaños muy distintos, como las de DIV2K.
+
+\end{document}
