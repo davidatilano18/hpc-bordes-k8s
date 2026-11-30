@@ -57,9 +57,14 @@ Durante el experimento completo se procesaron 5,000 imágenes utilizando diferen
 | Cyclic | 212.0 s | 36.0 s | 5.89 |
 | LPT | 209.7 s | 36.7 s | 5.72 |
 
-La estrategia Cyclic obtuvo el mayor speedup, con una aceleración de 5.89 veces y una eficiencia aproximada del 74 %. Por otro lado, LPT presentó el menor desbalance de carga.
+La estrategia Cyclic obtuvo el mayor speedup, con una aceleración de 5.89 veces y una eficiencia aproximada del 74 % (las tres quedan entre 0.69 y 0.74). Por otro lado, LPT presentó el menor desbalance de carga (I = 1.025 con 8 pods). Las diferencias entre estrategias son pequeñas porque las fotos de COCO son muy parecidas entre sí.
 
-La aceleración no alcanza el valor ideal de ocho debido a los costos adicionales de ejecución y las partes no paralelizables.
+La aceleración no alcanza el valor ideal de ocho por dos razones (sección 2.1 del reporte):
+
+- **Costos fijos por pod:** con 1 pod, de los 13.6 s de cada tarea, 3.4 s son arranque del pod y 5.7 s son listar la carpeta; solo 4.4 s son cómputo.
+- **Contención en el almacenamiento:** con 8 pods leyendo a la vez la carpeta de Windows a través de Docker Desktop, el cómputo por tarea sube de 4.4 a 8.3 s. No es falta de CPU: la laptop tiene 12 núcleos.
+
+Con 2 pods la eficiencia incluso pasa de 1 (1.14–1.18), así que la ley de Amdahl no describe bien este sistema.
 
 ## 6. Conclusión (
 
