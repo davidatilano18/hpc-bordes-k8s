@@ -91,7 +91,7 @@ def graficas(filas):
             ax.plot(ps, ps, "--", color="gray", label="ideal (S = p)")
         if metrica == "E":
             ax.axhline(1, ls="--", color="gray", label="ideal (E = 1)")
-            ax.set_ylim(0, 1.1)
+            ax.set_ylim(0, 1.3)
         if metrica == "I":
             ax.axhline(1, ls="--", color="gray", label="reparto perfecto (I = 1)")
         ax.set_xscale("log", base=2)
@@ -166,12 +166,58 @@ def indices_block():
         (RES / "indices_block.md").write_text("\n".join(lineas), encoding="utf-8")
 
 
+def desglose():
+    """Pregunta 4: en qué se va el tiempo de cada tarea (arranque del pod, listado y cómputo).
+
+    Para cada corrida, el tiempo "pagado" es T(p) * p (segundos-pod). Se reparte entre las 16 tareas:
+    listado y cómputo salen de los JSON de cada pod; el resto es creación y arranque del pod,
+    espera del controlador del Job y tiempo ocioso de los huecos.
+    """
+    acum = defaultdict(lambda: defaultdict(list))
+    with open(RES / "tiempos.csv", newline="", encoding="utf-8") as fh:
+        for f in csv.DictReader(fh):
+            ruta = RES / "corridas" / f["corrida"] / "summary.json"
+            if not ruta.exists():
+                continue
+            s = json.loads(ruta.read_text(encoding="utf-8"))
+            p, T, n = int(f["parallelism"]), float(f["T_s"]), len(s["por_indice"])
+            lista = sum(r["list_seconds"] for r in s["por_indice"]) / n
+            comp = sum(r["compute_seconds"] for r in s["por_indice"]) / n
+            acum[p]["listado"].append(lista)
+            acum[p]["computo"].append(comp)
+            acum[p]["arranque"].append(T * p / n - lista - comp)
+    ps = sorted(acum)
+    partes = [("arranque", "Arranque del pod y huecos", "#adb5bd"),
+              ("listado", "Listado de la carpeta", "#e07a1f"),
+              ("computo", "Cómputo (bordes)", "#2a6fdb")]
+    fig, ax = plt.subplots(figsize=(6.4, 3.6))
+    base = np.zeros(len(ps))
+    lineas = ["| p | Arranque y huecos [s] | Listado [s] | Cómputo [s] | Total por tarea [s] |",
+              "|---|---|---|---|---|"]
+    valores = {k: np.array([st.mean(acum[p][k]) for p in ps]) for k, _, _ in partes}
+    for k, nombre, color in partes:
+        ax.bar([str(p) for p in ps], valores[k], bottom=base, color=color, label=nombre)
+        base += valores[k]
+    for i, p in enumerate(ps):
+        lineas.append(f"| {p} | {valores['arranque'][i]:.2f} | {valores['listado'][i]:.2f} | "
+                      f"{valores['computo'][i]:.2f} | {base[i]:.2f} |")
+    ax.set_xlabel("Pods en paralelo, p")
+    ax.set_ylabel("Segundos por tarea (T·p / 16)")
+    ax.legend(fontsize=8)
+    ax.grid(axis="y", alpha=0.3)
+    fig.tight_layout()
+    fig.savefig(RES / "desglose_tiempo.png", dpi=150)
+    plt.close(fig)
+    (RES / "desglose_tiempo.md").write_text("\n".join(lineas) + "\n", encoding="utf-8")
+
+
 def main():
     filas = tabla_rendimiento(leer_tiempos())
     escribir_tabla(filas)
     graficas(filas)
     costo_por_foto()
     indices_block()
+    desglose()
     print((RES / "tabla_rendimiento.md").read_text(encoding="utf-8"))
 
 
