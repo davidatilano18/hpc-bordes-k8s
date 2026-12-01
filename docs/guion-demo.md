@@ -2,6 +2,20 @@
 
 **Proyecto:** Detección de bordes por lotes con Jobs indexados en Kubernetes.
 
+## 0. Antes de presentar (10 minutos antes)
+
+**Responsable: David**
+
+Con la laptop conectada a la corriente, abrir Git Bash en la carpeta del repositorio y ejecutar:
+
+```bash
+bash scripts/preparar-demo.sh
+```
+
+Enciende Docker y los nodos de kind si la laptop se reinició, comprueba que los 4 nodos estén `Ready`, que tengan la imagen y que estén las 5,000 fotos, y borra Jobs anteriores. La demo no necesita internet. Dejar abiertos `resultados/speedup.png` y el reporte en PDF.
+
+**Plan B:** si algo falla en vivo, mostrar la corrida ya guardada: `resultados/demo-pods.txt` (pods por nodo), `resultados/mosaico.png` y `resultados/prueba-fallo/describe-job.txt` (reintento del índice 3).
+
 ## 1. Introducción al proyecto 
 
 **Responsable: Daniela**

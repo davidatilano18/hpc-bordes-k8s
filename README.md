@@ -56,6 +56,7 @@ bash scripts/descargar-datos.sh coco      # ~780 MB; deja las fotos en datos/ent
 bash scripts/probar-local.sh block 200    # fase 1: prueba local con 4 índices
 docker build -t bordes:1.0 app            # imagen del worker
 bash scripts/crear-cluster.sh             # clúster kind + carga de la imagen
+bash scripts/preparar-demo.sh             # antes de presentar: enciende y revisa todo
 bash scripts/demo.sh                      # fase 2: Job de demostración y mosaico
 bash scripts/prueba-fallo.sh              # tolerancia a fallos con backoffLimitPerIndex
 bash scripts/barrido.sh                   # fase 3: 36 corridas (tarda alrededor de una hora)
