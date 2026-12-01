@@ -2,8 +2,6 @@
 
 **Proyecto:** Detección de bordes por lotes con Jobs indexados en Kubernetes.
 
-## 0. Antes de presentar (10 minutos antes)
-
 **Responsable: David**
 
 Con la laptop conectada a la corriente, abrir Git Bash en la carpeta del repositorio y ejecutar:
