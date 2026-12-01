@@ -91,3 +91,22 @@ Laptop con Windows 11, 12 núcleos lógicos y Docker Desktop (8 GB); kind 0.29 c
 Tabla completa en `resultados/tabla_rendimiento.md`; gráficas en `resultados/speedup.png`, `eficiencia.png`,
 `desbalance.png` y `costo_por_foto.png`; mosaico de la demostración en `resultados/mosaico.png`; evidencia del
 reintento por índice en `resultados/prueba-fallo/`. El reporte técnico (LaTeX) está en `reporte/`.
+
+## Probado en otra máquina
+
+- **Probado por:** Ricardo Leonel Ordaz Aguilar
+- **Sistema operativo:** Microsoft Windows 11 Home Single Language 10.0.26300 (Git Bash, Python 3.14.2)
+- **Procesador:** 12th Gen Intel(R) Core(TM) i5-12450HX, 8 núcleos / 12 hilos
+- **RAM:** 16 GB (15.7 GB utilizables)
+- **Fotos procesadas:** 200 (`bash scripts/probar-local.sh block 200`, 4 tareas de 50 fotos, 0 errores)
+- **Tiempos de cómputo** (salida del script):
+
+```
+[0/4] block: 50 fotos, 0 errores, listado 0.10 s, cómputo 1.09 s, nodo Lenovo_de_Lio
+[1/4] block: 50 fotos, 0 errores, listado 0.10 s, cómputo 1.05 s, nodo Lenovo_de_Lio
+[2/4] block: 50 fotos, 0 errores, listado 0.08 s, cómputo 1.05 s, nodo Lenovo_de_Lio
+[3/4] block: 50 fotos, 0 errores, listado 0.09 s, cómputo 1.07 s, nodo Lenovo_de_Lio
+200 fotos de 4 tareas, 0 errores, I = 1.0225, mosaico con 16 imágenes
+```
+
+- **Mosaico correcto:** sí. Las 16 imágenes muestran bordes blancos nítidos sobre fondo negro y se reconocen las escenas.
