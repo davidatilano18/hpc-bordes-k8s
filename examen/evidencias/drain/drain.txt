@@ -1,0 +1,14 @@
+node/worker2 cordoned
+evicting pod default/bordes-drain-3-8kj6l
+evicting pod default/bordes-demo-cluster-3-mbw4d
+evicting pod default/bordes-demo-cluster-7-qsmpb
+evicting pod default/bordes-demo-cluster-6-whzln
+evicting pod default/bordes-demo-cluster-0-d2pbs
+evicting pod default/bordes-drain-0-8b27v
+pod/bordes-demo-cluster-7-qsmpb evicted
+pod/bordes-demo-cluster-6-whzln evicted
+pod/bordes-demo-cluster-0-d2pbs evicted
+pod/bordes-demo-cluster-3-mbw4d evicted
+pod/bordes-drain-0-8b27v evicted
+pod/bordes-drain-3-8kj6l evicted
+node/worker2 drained

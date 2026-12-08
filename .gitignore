@@ -6,3 +6,7 @@ __pycache__/
 k8s/kind-config.generado.yaml
 examen/kubeconfig
 examen/salidas/
+
+# Variante local (Vagrant)
+examen/local/.vagrant/
+examen/local/ssh-config

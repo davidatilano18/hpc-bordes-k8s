@@ -1,8 +1,8 @@
 # Variables compartidas por los scripts de Azure (se carga con "source").
 # Se pueden cambiar con variables de entorno antes de correr cualquier script.
-GRUPO=${GRUPO:-hpc-bordes}                 # grupo de recursos: todo el examen vive aquí y se borra junto
-UBICACION=${UBICACION:-eastus}             # región (Azure for Students limita algunas; ver crear-vms.sh)
-TAMANO=${TAMANO:-Standard_B2s}             # 2 vCPU, 4 GiB por VM
+GRUPO=${GRUPO:-hpc-bordes-we}                 # grupo de recursos: todo el examen vive aquí y se borra junto
+UBICACION=${UBICACION:-westeurope}             # región (Azure for Students limita algunas; ver crear-vms.sh)
+TAMANO=${TAMANO:-Standard_F2s_v2}          # 2 vCPU, 4 GiB por VM (B2s no tenía capacidad para la cuenta)
 IMAGEN_VM=${IMAGEN_VM:-Ubuntu2404}
 USUARIO=${USUARIO:-azureuser}
 LLAVE=${LLAVE:-$HOME/.ssh/hpc_bordes}      # llave SSH propia del examen

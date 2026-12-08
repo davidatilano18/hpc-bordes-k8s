@@ -1,0 +1,5 @@
+NAME                         CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM           STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE   VOLUMEMODE
+persistentvolume/datos-nfs   10Gi       RWX            Retain           Bound    default/datos                  <unset>                          1s    Filesystem
+
+NAME                          STATUS   VOLUME      CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/datos   Bound    datos-nfs   10Gi       RWX                           <unset>                 2s    Filesystem

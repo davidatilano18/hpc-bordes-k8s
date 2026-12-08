@@ -1,0 +1,26 @@
+Name:      ghcr.io/davidatilano18/bordes:1.0
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:ebdd282670fad00a8213a60df8893e618923eadd08c4581bf8cdfe3b79ecfed3
+           
+Manifests: 
+  Name:        ghcr.io/davidatilano18/bordes:1.0@sha256:62891770e82c98c888c17c85bdfc210950276b2dc9f9a5ac227eea7e16c8cb3c
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/amd64
+               
+  Name:        ghcr.io/davidatilano18/bordes:1.0@sha256:cee84854769f79296a48be57d92bef54439a1ab2c94cdc08db023a59cd3f6fe0
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/arm64
+               
+  Name:        ghcr.io/davidatilano18/bordes:1.0@sha256:2bd20fdef461959a2f84cef870bf108e2ef7833ba9120763b43f02b83d9500b1
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
+  Annotations: 
+    vnd.docker.reference.digest: sha256:62891770e82c98c888c17c85bdfc210950276b2dc9f9a5ac227eea7e16c8cb3c
+    vnd.docker.reference.type:   attestation-manifest
+               
+  Name:        ghcr.io/davidatilano18/bordes:1.0@sha256:84e8ca3bb7d090b3495fc3f28f66d2f5ebfebb6cda7c84fae01b6c12cc76b1fc
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
+  Annotations: 
+    vnd.docker.reference.type:   attestation-manifest
+    vnd.docker.reference.digest: sha256:cee84854769f79296a48be57d92bef54439a1ab2c94cdc08db023a59cd3f6fe0

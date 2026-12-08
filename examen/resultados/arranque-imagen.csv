@@ -1,0 +1,7 @@
+corrida,pod,nodo,creado,contenedor_inicia,arranque_pod_s,descarga_imagen
+imagen-fria,bordes-imagen-fria-0-wmttf,worker2,2026-12-08T19:28:48Z,2026-12-08T19:28:50Z,2,in 718ms (718ms including waiting)
+imagen-fria,bordes-imagen-fria-1-lhcnx,lider,2026-12-08T19:28:48Z,2026-12-08T19:28:50Z,2,in 1.045s (1.045s including waiting)
+imagen-fria,bordes-imagen-fria-2-cxmk8,worker1,2026-12-08T19:28:48Z,2026-12-08T19:28:49Z,1,in 367ms (367ms including waiting)
+imagen-caliente,bordes-imagen-caliente-0-rstjx,worker2,2026-12-08T19:29:28Z,2026-12-08T19:29:29Z,1,already present on machine
+imagen-caliente,bordes-imagen-caliente-1-v82rk,lider,2026-12-08T19:29:28Z,2026-12-08T19:29:29Z,1,already present on machine
+imagen-caliente,bordes-imagen-caliente-2-5kptc,worker1,2026-12-08T19:29:28Z,2026-12-08T19:29:29Z,1,already present on machine

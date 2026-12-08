@@ -22,6 +22,9 @@ echo "NFS exportado:"; exportfs -v
 # --- k3s servidor ------------------------------------------------------------------------
 EXTRA=""
 [[ -n $IP_PUBLICA ]] && EXTRA="--tls-san $IP_PUBLICA"   # para usar kubectl desde la laptop
+# VMs locales con dos tarjetas (NAT + red privada): k3s debe anunciar la IP privada y Flannel usar esa tarjeta.
+[[ -n ${NODE_IP:-} ]] && EXTRA="$EXTRA --node-ip $NODE_IP --tls-san $NODE_IP"
+[[ -n ${IFACE:-} ]] && EXTRA="$EXTRA --flannel-iface $IFACE"
 curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="server --write-kubeconfig-mode 644 --node-name $(hostname) $EXTRA" sh -
 until kubectl get nodes >/dev/null 2>&1; do sleep 2; done
 kubectl get nodes -o wide

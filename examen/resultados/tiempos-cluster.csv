@@ -1,0 +1,8 @@
+corrida,dataset,estrategia,parallelism,completions,repeticion,T_s,desbalance_I,list_seconds_medio,arranque_s,nodos,job_start,job_completion
+block-p1-r1,coco,block,1,16,1,267,1.0848,3.2813,5.11,1,2026-12-08T19:33:09Z,2026-12-08T19:37:36Z
+block-p2-r1,coco,block,2,16,1,144,1.183,3.7313,4.04,2,2026-12-08T19:38:08Z,2026-12-08T19:40:32Z
+block-p4-r1,coco,block,4,16,1,78,1.245,4.0181,3.54,3,2026-12-08T19:43:07Z,2026-12-08T19:44:25Z
+block-p6-r1,coco,block,6,16,1,73,1.5153,4.3755,6.24,3,2026-12-08T19:44:47Z,2026-12-08T19:46:00Z
+block-p8-r1,coco,block,8,16,1,48,1.0822,3.6101,6.77,3,2026-12-08T19:46:24Z,2026-12-08T19:47:12Z
+lpt-p1-r1,coco,lpt,1,16,1,306,1.07,4.884,6.79,1,2026-12-08T19:53:44Z,2026-12-08T19:58:50Z
+lpt-p2-r1,coco,lpt,2,16,1,166,1.4983,4.6931,6.21,2,2026-12-08T19:59:15Z,2026-12-08T20:02:01Z

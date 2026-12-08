@@ -1,0 +1,3 @@
+Descomprimiendo datos/descargas/val2017.zip
+Listo: 5000 fotos en datos/entrada/val2017 (814.7 MB)
+Escrito datos/dataset.env

@@ -1,0 +1,4 @@
+Job bordes-drain: block, 16 tareas, 4 en paralelo, límite 0 fotos, imagen ghcr.io/davidatilano18/bordes:1.0
+  merge: 5000 fotos de 16 tareas, 0 errores, I = 1.1422, mosaico con 0 imágenes
+  T = 80 s, I = 1.1422, listado medio = 3.1461 s, arranque = 5.43 s, nodos = 3
+RESULTADO;drain;block;4;16;80;1.1422;3.1461;5.43;3;2026-12-08T19:31:19Z;2026-12-08T19:32:39Z

@@ -1,0 +1,81 @@
+{
+  "estrategia": "block",
+  "tareas": 8,
+  "fotos": 400,
+  "errores": 0,
+  "desbalance_I": 1.5231,
+  "computo_max_s": 7.1665,
+  "computo_medio_s": 4.7052,
+  "computo_total_s": 37.6413,
+  "list_seconds_medio": 5.0117,
+  "primer_inicio": 1796758220.3932934,
+  "primer_inicio_computo": 1796758224.0777717,
+  "ultimo_fin": 1796758245.5351992,
+  "por_indice": [
+    {
+      "indice": 0,
+      "nodo": "worker2",
+      "fotos": 50,
+      "bytes": 7485851,
+      "list_seconds": 7.131,
+      "compute_seconds": 4.6706
+    },
+    {
+      "indice": 1,
+      "nodo": "lider",
+      "fotos": 50,
+      "bytes": 8188830,
+      "list_seconds": 2.7538,
+      "compute_seconds": 7.1665
+    },
+    {
+      "indice": 2,
+      "nodo": "worker1",
+      "fotos": 50,
+      "bytes": 8403634,
+      "list_seconds": 6.1444,
+      "compute_seconds": 4.7572
+    },
+    {
+      "indice": 3,
+      "nodo": "worker2",
+      "fotos": 50,
+      "bytes": 8243887,
+      "list_seconds": 7.0597,
+      "compute_seconds": 4.88
+    },
+    {
+      "indice": 4,
+      "nodo": "worker1",
+      "fotos": 50,
+      "bytes": 7572737,
+      "list_seconds": 4.6841,
+      "compute_seconds": 3.7158
+    },
+    {
+      "indice": 5,
+      "nodo": "lider",
+      "fotos": 50,
+      "bytes": 9130069,
+      "list_seconds": 2.3256,
+      "compute_seconds": 4.8346
+    },
+    {
+      "indice": 6,
+      "nodo": "worker2",
+      "fotos": 50,
+      "bytes": 7503655,
+      "list_seconds": 5.0353,
+      "compute_seconds": 3.7954
+    },
+    {
+      "indice": 7,
+      "nodo": "worker2",
+      "fotos": 50,
+      "bytes": 8168956,
+      "list_seconds": 4.9598,
+      "compute_seconds": 3.8212
+    }
+  ],
+  "imagenes_en_mosaico": 16
+}

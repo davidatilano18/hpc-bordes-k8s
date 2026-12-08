@@ -37,7 +37,8 @@ MUESTREO=$!
 trap 'kill $MUESTREO 2>/dev/null || true' EXIT
 
 while true; do
-  estado=$(kubectl get job "$JOB_NAME" -o jsonpath='{range .status.conditions[?(@.status=="True")]}{.type}{" "}{end}')
+  # La API está en otra región: un corte momentáneo de red no debe abortar la espera.
+  estado=$(kubectl get job "$JOB_NAME" -o jsonpath='{range .status.conditions[?(@.status=="True")]}{.type}{" "}{end}' 2>/dev/null || true)
   [[ $estado == *Complete* || $estado == *Failed* ]] && break
   sleep 2
 done

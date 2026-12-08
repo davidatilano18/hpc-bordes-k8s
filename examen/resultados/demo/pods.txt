@@ -1,0 +1,9 @@
+NAME                          READY   STATUS      RESTARTS   AGE   IP           NODE      NOMINATED NODE   READINESS GATES
+bordes-demo-cluster-0-d2pbs   0/1     Completed   0          30s   10.42.3.6    worker2   <none>           <none>
+bordes-demo-cluster-1-nllcv   0/1     Completed   0          30s   10.42.0.12   lider     <none>           <none>
+bordes-demo-cluster-2-24nss   0/1     Completed   0          30s   10.42.1.7    worker1   <none>           <none>
+bordes-demo-cluster-3-mbw4d   0/1     Completed   0          30s   10.42.3.7    worker2   <none>           <none>
+bordes-demo-cluster-4-gnjpz   0/1     Completed   0          15s   10.42.1.8    worker1   <none>           <none>
+bordes-demo-cluster-5-6rjwz   0/1     Completed   0          15s   10.42.0.13   lider     <none>           <none>
+bordes-demo-cluster-6-whzln   0/1     Completed   0          14s   10.42.3.8    worker2   <none>           <none>
+bordes-demo-cluster-7-qsmpb   0/1     Completed   0          14s   10.42.3.9    worker2   <none>           <none>

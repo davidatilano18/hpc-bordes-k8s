@@ -1,0 +1,33 @@
+# Ruta A (variante local): 3 VMs Ubuntu 24.04 en VirtualBox dentro de una sola laptop.
+# Cada VM es un nodo distinto del clúster k3s (sistema, kernel, hostname e IP propios).
+#
+# Red: cada VM tiene dos tarjetas
+#   - NAT (la pone Vagrant): salida a internet para instalar paquetes, k3s, la imagen y el dataset.
+#   - red privada host-only 192.168.56.0/24: tráfico entre nodos (k3s 6443/TCP, kubelet 10250/TCP,
+#     Flannel VXLAN 8472/UDP, NFS 2049/TCP) y acceso de kubectl desde la laptop.
+#
+# Uso (desde examen/local):  vagrant up      (luego: bash montar-cluster-local.sh)
+NODOS = {
+  "lider"   => { ip: "192.168.56.10", ram: 2560 },   # k3s servidor + NFS; también corre pods
+  "worker1" => { ip: "192.168.56.11", ram: 2048 },
+  "worker2" => { ip: "192.168.56.12", ram: 2048 },
+}
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "bento/ubuntu-24.04"
+  config.vm.box_check_update = false
+
+  NODOS.each do |nombre, n|
+    config.vm.define nombre do |nodo|
+      nodo.vm.hostname = nombre                       # hostname distinto en cada nodo (lo pide k3s)
+      nodo.vm.network "private_network", ip: n[:ip]
+      nodo.vm.synced_folder ".", "/vagrant", disabled: true
+      nodo.vm.provider "virtualbox" do |vb|
+        vb.name = "hpc-#{nombre}"
+        vb.cpus = 2
+        vb.memory = n[:ram]
+        vb.linked_clone = true                        # discos derivados del mismo box: arranque rápido
+      end
+    end
+  end
+end

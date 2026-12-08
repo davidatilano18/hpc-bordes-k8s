@@ -1,0 +1,4 @@
+NAME      STATUS                     ROLES           AGE     VERSION
+lider     Ready                      control-plane   6m      v1.37.3+k3s1
+worker1   Ready                      <none>          5m26s   v1.37.3+k3s1
+worker2   Ready,SchedulingDisabled   <none>          4m51s   v1.37.3+k3s1

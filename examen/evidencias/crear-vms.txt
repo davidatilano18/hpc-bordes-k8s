@@ -1,0 +1,12 @@
+IP pública de esta máquina: 177.232.86.37
+== creando lider (s-2vcpu-4gb, nyc1)
+== creando worker1 (s-2vcpu-4gb, nyc1)
+== creando worker2 (s-2vcpu-4gb, nyc1)
+Esperando a que los droplets tengan IP...
+worker2_PUB=
+worker2_PRIV=
+worker1_PUB=
+worker1_PRIV=
+lider_PUB=143.198.123.55
+lider_PRIV=10.116.0.2
+Siguiente paso: bash examen/digitalocean/montar-cluster-do.sh

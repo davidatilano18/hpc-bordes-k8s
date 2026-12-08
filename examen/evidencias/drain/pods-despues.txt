@@ -1,0 +1,15 @@
+NAME                    READY   STATUS      RESTARTS   AGE   IP           NODE      NOMINATED NODE   READINESS GATES
+bordes-drain-1-2rvm7    0/1     Completed   0          94s   10.42.0.14   lider     <none>           <none>
+bordes-drain-10-db75v   0/1     Completed   0          54s   10.42.1.12   worker1   <none>           <none>
+bordes-drain-11-ln8jn   0/1     Completed   0          53s   10.42.1.13   worker1   <none>           <none>
+bordes-drain-12-p7gwj   0/1     Completed   0          37s   10.42.0.20   lider     <none>           <none>
+bordes-drain-13-dlqbq   0/1     Completed   0          37s   10.42.0.19   lider     <none>           <none>
+bordes-drain-14-df48s   0/1     Completed   0          33s   10.42.1.14   worker1   <none>           <none>
+bordes-drain-15-5hrsk   0/1     Completed   0          33s   10.42.1.15   worker1   <none>           <none>
+bordes-drain-2-g97gq    0/1     Completed   0          94s   10.42.1.9    worker1   <none>           <none>
+bordes-drain-4-mx8nj    0/1     Completed   0          76s   10.42.1.10   worker1   <none>           <none>
+bordes-drain-5-f6j7r    0/1     Completed   0          75s   10.42.0.15   lider     <none>           <none>
+bordes-drain-6-h8cb9    0/1     Completed   0          75s   10.42.0.16   lider     <none>           <none>
+bordes-drain-7-p77tq    0/1     Completed   0          69s   10.42.1.11   worker1   <none>           <none>
+bordes-drain-8-57wss    0/1     Completed   0          57s   10.42.0.17   lider     <none>           <none>
+bordes-drain-9-hztgv    0/1     Completed   0          56s   10.42.0.18   lider     <none>           <none>

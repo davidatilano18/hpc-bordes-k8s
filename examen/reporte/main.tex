@@ -1,0 +1,135 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-tabla,es-noshorthands]{babel}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{ragged2e}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[most]{tcolorbox}
+
+\geometry{left=2.1cm, right=2.1cm, top=2.1cm, bottom=2.1cm}
+\graphicspath{{figuras/}}
+
+\definecolor{upqred}{HTML}{A31F34}
+\definecolor{upqblue}{HTML}{18162E}
+\definecolor{boxgray}{HTML}{F3F3F5}
+
+\hypersetup{colorlinks=true, linkcolor=upqblue, urlcolor=upqred, citecolor=upqblue,
+  pdftitle={Detección de bordes en un clúster k3s real},
+  pdfauthor={Equipo 7: Atilano Quiroz, Ordaz Aguilar, Narváez Olguín, Sánchez García}}
+
+\setstretch{1.03}
+\setlength{\parindent}{0.6cm}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\captionsetup{font=small,labelfont=bf,skip=3pt}
+\setlength{\textfloatsep}{7pt}
+\setlength{\floatsep}{5pt}
+\setlength{\intextsep}{5pt}
+
+\titleformat{\section}{\large\bfseries\color{upqblue}}{\thesection.}{0.6em}{}[\vspace{0pt}\color{upqred}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{upqblue}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+\titlespacing*{\subsection}{0pt}{4pt}{1pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Examen HPC: clúster k3s real}
+\rhead{\small Equipo 7 \textperiodcentered{} COCO 2017}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newtcolorbox{nota}[1][]{enhanced, breakable, colback=boxgray, frame hidden,
+  borderline west={3pt}{0pt}{upqred}, sharp corners, left=6pt, right=6pt, top=3pt, bottom=3pt, #1}
+
+\begin{document}
+\pagenumbering{gobble}
+\begin{titlepage}
+\begin{center}
+\vspace*{0.2cm}
+\includegraphics[width=0.25\textwidth]{logo_upq.png}\par
+\vspace{0.4cm}
+{\Large\bfseries UNIVERSIDAD POLITÉCNICA DE QUERÉTARO\par}
+\vspace{0.2cm}
+{\large Ingeniería en Datos e Inteligencia Artificial\par}
+\vspace{0.6cm}
+{\color{upqred}\rule{0.82\textwidth}{1.1pt}\par}
+\vspace{0.35cm}
+{\Large\bfseries CÓMPUTO DE ALTO RENDIMIENTO --- EXAMEN HPC\par}
+\vspace{0.25cm}
+{\LARGE\bfseries\color{upqblue} DETECCIÓN DE BORDES EN UN CLÚSTER k3s REAL\par}
+\vspace{0.3cm}
+{\large Reporte de análisis: kind contra tres máquinas en la nube\par}
+\vspace{0.2cm}
+{\itshape Equipo 7 \textperiodcentered{} Ruta B (DigitalOcean) \textperiodcentered{} COCO 2017 (validación, 5,000 fotos)\par}
+\vspace{0.4cm}
+{\color{upqred}\rule{0.82\textwidth}{1.1pt}\par}
+\vspace{0.7cm}
+{\bfseries Integrantes\par}
+\vspace{0.2cm}
+\begin{tabular}{@{}l@{\hspace{1cm}}l@{}}
+Atilano Quiroz David Israel & 124050317\\
+Ordaz Aguilar Ricardo Leonel & 124048825\\
+Narváez Olguín Javier Yael & 124050497\\
+Sánchez García Daniela & 124051696
+\end{tabular}
+\par\vspace{0.6cm}
+\begin{tabular}{@{}r@{\hspace{0.3cm}}l@{}}
+\textbf{Grupo:} & IDIA211\\[0.12cm]
+\textbf{Asignatura:} & Cómputo de Alto Rendimiento\\[0.12cm]
+\textbf{Docente:} & José Javier Moya Moya\\[0.12cm]
+\textbf{Repositorio:} & \url{https://github.com/davidatilano18/hpc-bordes-k8s} (carpeta \texttt{examen/})\\[0.12cm]
+\textbf{Fecha:} & 8 de diciembre de 2026
+\end{tabular}
+\end{center}
+\end{titlepage}
+\pagenumbering{arabic}
+
+%RESUMEN%
+
+% =====================================================================
+\section{Clúster y despliegue}
+\textbf{Por qué DigitalOcean.} La ruta elegida era la nube con Azure. El día del examen Azure rechazó Azure for Students y la prueba gratuita, y con pago por uso todos los tamaños de VM respondieron \texttt{SkuNotAvailable} en 19 regiones para la suscripción nueva; no se creó ninguna VM. Se usó DigitalOcean, que también ofrece el GitHub Student Developer Pack, con los mismos scripts de instalación (\texttt{examen/digitalocean/}).
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=0.55cm, font=\scriptsize,
+  caja/.style={draw=upqblue, rounded corners=2pt, align=center, line width=0.6pt, fill=white, minimum height=1.25cm, text width=3.7cm},
+  flecha/.style={-{Stealth[length=1.8mm]}, line width=0.6pt, draw=upqblue}]
+\node[caja, fill=boxgray] (l) {\textbf{lider} 10.116.0.2\\k3s servidor + pods\\NFS \texttt{/srv/datos} (5,000 fotos)};
+\node[caja, right=1.9cm of l] (w1) {\textbf{worker1} 10.116.0.3\\k3s agente\\cliente NFS};
+\node[caja, right=0.5cm of w1] (w2) {\textbf{worker2} 10.116.0.4\\k3s agente\\cliente NFS};
+\node[caja, below=0.55cm of l, fill=upqred!6, draw=upqred] (lap) {\textbf{laptop}: kubectl y scripts\\SSH y API 6443 (solo su IP)};
+\node[caja, below=0.55cm of w2, fill=upqred!6, draw=upqred] (gh) {\textbf{GHCR}: \texttt{bordes:1.0}\\amd64 + arm64, público};
+\draw[flecha] (w1) -- node[above, font=\tiny, text=upqred, align=center]{NFS 2049\\k3s 6443} node[below, font=\tiny, text=upqred, align=center]{10250\\8472/UDP} (l);
+\draw[flecha] (w2.north) to[bend right=18] (l.north east);
+\draw[flecha] (lap) -- (l);
+\draw[flecha] (gh) -- node[right, font=\tiny, text=upqred]{pull} (w2);
+\end{tikzpicture}
+\caption{Tres droplets \texttt{s-2vcpu-4gb} (2 vCPU a 2.0~GHz, 4~GB, Ubuntu 24.04.5) en la VPC privada de nyc1; k3s v1.37.3 usa \texttt{eth1} (privada) para todo el tráfico entre nodos.}
+\label{fig:red}
+\end{figure}
+
+El líder corre k3s en modo servidor, sirve por NFS \texttt{/srv/datos} (fotos en \texttt{entrada/}, resultados en \texttt{salida/}) y también es nodo de cómputo, así que el clúster tiene \textbf{6 vCPU en tres máquinas}. Los workers prueban el montaje NFS a mano antes de unirse con el token. COCO se descargó directo en el NFS (777~MB en 8~s). El PV \texttt{datos-nfs} es \texttt{ReadWriteMany} y su PVC quedó \texttt{Bound}; todos los pods lo montan en \texttt{/data}. La imagen se publicó en GHCR para \texttt{linux/amd64} y \texttt{linux/arm64} y se descarga sin credenciales. El Job es el del proyecto con la imagen del registro, el PVC en lugar de \texttt{hostPath}, \texttt{topologySpreadConstraints} y una \texttt{podFailurePolicy} que no cuenta como fallo un pod desalojado. La demostración (8 tareas, 4 en paralelo, 400 fotos) repartió los pods en los tres nodos, generó el mosaico y un \texttt{resultados.csv} con 400 filas y 0 errores en 29~s.
+
+%RESULTADOS%
+
+\end{document}

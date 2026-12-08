@@ -1,0 +1,3 @@
+lider | DO-Regular|BIOS pc-i440fx-6.1  CPU @ 2.0GHz|2|3 GB|Ubuntu 24.04.5 LTS|77G|
+worker1 | DO-Regular|BIOS pc-i440fx-6.1  CPU @ 2.0GHz|2|3 GB|Ubuntu 24.04.5 LTS|77G|
+worker2 | DO-Regular|BIOS pc-i440fx-6.1  CPU @ 2.0GHz|2|3 GB|Ubuntu 24.04.5 LTS|77G|

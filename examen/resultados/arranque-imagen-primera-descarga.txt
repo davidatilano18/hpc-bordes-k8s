@@ -1,0 +1,11 @@
+Primera descarga real de la imagen (nodos recién creados, sin ninguna capa en containerd), 2026-12-08 19:28 UTC.
+Job bordes-imagen-fria: 3 tareas, 3 en paralelo, 60 fotos; un pod en cada nodo.
+Eventos de Kubernetes (kubectl get events):
+  pod/bordes-imagen-fria-1  worker1  Successfully pulled image "ghcr.io/davidatilano18/bordes:1.0" in 4.924s. Image size: 72048253 bytes.
+  pod/bordes-imagen-fria-0  worker2  Successfully pulled image "ghcr.io/davidatilano18/bordes:1.0" in 5.482s. Image size: 72048253 bytes.
+  pod/bordes-imagen-fria-2  lider    Successfully pulled image "ghcr.io/davidatilano18/bordes:1.0" in 6.307s. Image size: 72048253 bytes.
+Duración del Job: 14 s (Complete 3/3).
+
+Segunda medición (arranque-imagen.csv): se borra la etiqueta con "crictl rmi", pero containerd conserva las
+capas descargadas, por eso la "descarga" baja a 0.4-1.0 s. Con la imagen presente ("already present on machine")
+no hay descarga y el contenedor inicia ~1 s después de crear el pod.
