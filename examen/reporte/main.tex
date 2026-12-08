@@ -104,7 +104,9 @@ Sánchez García Daniela & 124051696
 \end{titlepage}
 \pagenumbering{arabic}
 
-%RESUMEN%
+\begin{nota}
+\textbf{Resumen.} El proyecto de detección de bordes (COCO 2017, 5,000 fotos) corrió en un clúster k3s de tres droplets de DigitalOcean (6 vCPU) con la imagen pública de GHCR y las fotos en un NFS compartido. El clúster escala peor que kind: con 8 pods procesa 104 fotos/s contra 121, y el cómputo por tarea se duplica (9.7 contra 4.5~s) porque cada foto se lee por la red desde el NFS del líder, con vCPU más lentas. La CPU de los nodos no se satura; el límite está en la lectura del NFS. El Job sobrevivió al drenado de un worker sin fallos.
+\end{nota}
 
 % =====================================================================
 \section{Clúster y despliegue}
@@ -130,6 +132,68 @@ Sánchez García Daniela & 124051696
 
 El líder corre k3s en modo servidor, sirve por NFS \texttt{/srv/datos} (fotos en \texttt{entrada/}, resultados en \texttt{salida/}) y también es nodo de cómputo, así que el clúster tiene \textbf{6 vCPU en tres máquinas}. Los workers prueban el montaje NFS a mano antes de unirse con el token. COCO se descargó directo en el NFS (777~MB en 8~s). El PV \texttt{datos-nfs} es \texttt{ReadWriteMany} y su PVC quedó \texttt{Bound}; todos los pods lo montan en \texttt{/data}. La imagen se publicó en GHCR para \texttt{linux/amd64} y \texttt{linux/arm64} y se descarga sin credenciales. El Job es el del proyecto con la imagen del registro, el PVC en lugar de \texttt{hostPath}, \texttt{topologySpreadConstraints} y una \texttt{podFailurePolicy} que no cuenta como fallo un pod desalojado. La demostración (8 tareas, 4 en paralelo, 400 fotos) repartió los pods en los tres nodos, generó el mosaico y un \texttt{resultados.csv} con 400 filas y 0 errores en 29~s.
 
-%RESULTADOS%
+% =====================================================================
+\section{Experimentos}
+\textbf{Barrido.} Estrategias block y lpt, 16 tareas sobre las 5,000 fotos y $p = 1, 2, 4, 6, 8$ (6 = núcleos del clúster). Cada pod pide 0.5 y tiene límite de 1 núcleo, igual que en kind. Por el tiempo disponible antes de la defensa se completó \textbf{una repetición} de cada combinación (\texttt{tiempos-cluster.csv}); el script retoma las repeticiones 2 y 3 sin repetir lo ya hecho. La Tabla~\ref{tab:comp} y la Figura~\ref{fig:comp} comparan con el promedio de las 3 repeticiones de kind \cite{proyecto}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{comparacion-kind-vs-cluster.png}
+\caption{T(p), S(p) = T(1)/T(p) y E(p) = S(p)/p en kind y en el clúster real, con el mismo dataset.}
+\label{fig:comp}
+\end{figure}
+
+% TABLA-INICIO
+\begin{table}[H]\centering\small
+\caption{T(p) en segundos, speedup, eficiencia y fotos por segundo (kind: promedio de 3 repeticiones; clúster: 1).}
+\label{tab:comp}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Estrategia & Métrica & $p=1$ & $p=2$ & $p=4$ & $p=6$ & $p=8$\\
+\midrule
+block & T (kind) & 229.0 & 98.7 & 56.7 & -- & 41.3\\
+block & S (kind) & 1.0 & 2.32 & 4.04 & -- & 5.54\\
+block & E (kind) & 1.0 & 1.16 & 1.01 & -- & 0.69\\
+block & fotos/s (kind) & 21.8 & 50.7 & 88.2 & -- & 121.0\\
+block & T (clúster) & 267.0 & 144.0 & 78.0 & 73.0 & 48.0\\
+block & S (clúster) & 1.0 & 1.85 & 3.42 & 3.66 & 5.56\\
+block & E (clúster) & 1.0 & 0.93 & 0.86 & 0.61 & 0.7\\
+block & fotos/s (clúster) & 18.7 & 34.7 & 64.1 & 68.5 & 104.2\\
+\midrule
+lpt & T (kind) & 209.7 & 91.7 & 54.3 & -- & 36.7\\
+lpt & S (kind) & 1.0 & 2.29 & 3.86 & -- & 5.72\\
+lpt & E (kind) & 1.0 & 1.14 & 0.96 & -- & 0.71\\
+lpt & fotos/s (kind) & 23.8 & 54.5 & 92.0 & -- & 136.4\\
+lpt & T (clúster) & 306.0 & 166.0 & -- & -- & --\\
+lpt & S (clúster) & 1.0 & 1.84 & -- & -- & --\\
+lpt & E (clúster) & 1.0 & 0.92 & -- & -- & --\\
+lpt & fotos/s (clúster) & 16.3 & 30.1 & -- & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+% TABLA-FIN
+
+\textbf{Arranque con y sin imagen.} En los nodos recién creados, la primera descarga de \texttt{bordes:1.0} (72~MB) desde GHCR tardó 4.9, 5.5 y 6.3~s; el Job de 3 pods duró 14~s. Con la imagen ya presente (\texttt{already present on machine}) el contenedor arranca $\sim$1~s después de crear el pod. Borrar solo la etiqueta con \texttt{crictl rmi} no reproduce el caso frío: containerd conserva las capas y la ``descarga'' baja a 0.4--1.0~s. La descarga solo pesa en la primera corrida de cada nodo.
+
+% =====================================================================
+\section{Análisis}
+\textbf{\textquestiondown{}Escala mejor o peor?} Peor. Con block, el clúster tarda 267~s con un pod (kind: 229~s) y su eficiencia cae antes: $E(2) = 0.93$ y $E(4) = 0.86$, contra 1.16 y 1.01 en kind. Con 8 pods las dos llegan a $S \approx 5.6$, pero el clúster procesa \textbf{104 fotos/s} contra 121 en kind. $p = 6$ casi no mejora sobre $p = 4$ (73 contra 78~s): con 16 tareas, 6 pods hacen 3 tandas (6+6+4) y 4 pods hacen 4, así que la ganancia es de una tanda; con 8 pods son 2 tandas exactas.
+
+\textbf{\textquestiondown{}Dónde se va el tiempo?} Separando el costo medio por tarea (arranque, listado de la carpeta y cómputo, que incluye leer cada foto, aplicar Canny y escribir), con un pod el arranque (3.8~s) y el listado (3.3~s) son casi iguales a kind, pero el cómputo pasa de 4.5~s en kind a \textbf{9.7~s} en el clúster. Durante esas corridas el nodo que tiene el único pod promedia solo 32\,\% de CPU, cuando el límite del pod equivale al 50\,\% del nodo: el proceso pasa más de un tercio del tiempo esperando, no calculando.
+
+\textbf{Cuello de botella.} Las fotos viven en el disco del líder y los pods de los workers las leen por NFS a través de la red privada; en kind se leían de un \texttt{hostPath} local. Cada foto es una petición de red, y la espera se suma a una CPU más lenta (vCPU compartidas a 2.0~GHz contra el i5-13420H de la laptop). Con más pods el CPU de los nodos sube (media de 41--51\,\% y picos de 71--86\,\% con $p = 8$) sin saturarse, mientras el cómputo por tarea crece de 9.7 a 14.2~s: la lectura concurrente del NFS del líder es lo que limita la eficiencia, no la CPU de los workers. La red y el NFS cuestan, pero la ventaja de tres máquinas es poder crecer en núcleos, algo que kind en una laptop no permite.
+
+\textbf{Tolerancia a fallos.} A mitad de un Job de 16 tareas se drenó \texttt{worker2}: se desalojaron los pods de los índices 0 y 3, que estaban corriendo ahí. Por la \texttt{podFailurePolicy} (condición \texttt{DisruptionTarget}) no contaron como fallo; el controlador creó pods nuevos con los mismos índices en \texttt{lider} y \texttt{worker1}, que reprocesaron solo esas fotos. El Job terminó con \texttt{16 Succeeded / 0 Failed} en 80~s y los índices ya terminados no se repitieron.
+
+\textbf{Costo y limpieza.} Tres droplets \texttt{s-2vcpu-4gb} a 0.0357~USD/h cada uno: unos 0.11~USD por hora de clúster, menos de 0.50~USD en toda la jornada, cubiertos por el crédito de registro. Azure no generó cargos: no se creó ninguna VM y los grupos de recursos se borraron. Al terminar se corre \texttt{digitalocean/borrar-todo.sh}, que elimina droplets y firewall y guarda la evidencia en \texttt{evidencias/limpieza.txt}.
+
+% =====================================================================
+\section{Conclusiones}
+El mismo Job indexado corrió sin cambios en el código en tres máquinas reales: imagen pública en GHCR, datos compartidos por un PV NFS \texttt{ReadWriteMany} y pods repartidos en los tres nodos. Pasar de kind a un clúster real no hizo el lote más rápido: la lectura de cada foto por red y una CPU más lenta duplicaron el costo de cómputo por tarea. La ganancia real es otra: el clúster suma núcleos de varias máquinas y sobrevive a la pérdida de un nodo, como mostró el drenado. Para escalar más, el siguiente paso sería quitar al NFS del camino crítico, por ejemplo copiando a cada nodo su bloque de fotos antes de procesarlo.
+
+\begin{thebibliography}{9}\small
+\bibitem{proyecto} Equipo 7, ``Detección de bordes por lotes con Jobs indexados en Kubernetes'', reporte del proyecto HPC, 1 de diciembre de 2026. \url{https://github.com/davidatilano18/hpc-bordes-k8s}
+\bibitem{k3s} K3s, ``Quick-Start Guide''. \url{https://docs.k3s.io/quick-start}
+\bibitem{job} Kubernetes, ``Jobs: Pod failure policy''. \url{https://kubernetes.io/docs/concepts/workloads/controllers/job/}
+\end{thebibliography}
 
 \end{document}
