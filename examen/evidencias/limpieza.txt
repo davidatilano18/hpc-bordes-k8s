@@ -1,0 +1,6 @@
+Limpieza: 2026-12-09T20:46:52Z
+droplets con la etiqueta hpc-bordes: borrados
+firewall 25310359-4df9-4a76-ba16-f04b0ececcbf: borrado
+Droplets restantes con la etiqueta: 0
+Saldo de la cuenta:
+{"month_to_date_balance":"0.00", "account_balance":"0.00", "month_to_date_usage":"0.00", "generated_at":"2026-12-09T03:54:29Z", "balance_due":"0.00"}
